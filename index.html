@@ -668,7 +668,7 @@ a.wa{background:#12B981!important;border:0!important;border-radius:999px!importa
 <div class="ct-sub">OF APPRECIATION</div>
 <div class="ct-pres">This certificate is proudly presented to</div>
 <div class="ct-name" id="cname"></div>
-<div class="ct-txt">for working hard and doing a <b>great job</b> in the English exam.<br>We are very proud of you. Keep shining!</div>
+<div class="ct-txt">for working hard in the English exam.<br><b id="ctmsg"></b></div>
 <div class="ct-score" id="cscore"></div>
 <div class="ct-foot">
 <div class="ct-date" id="cdate"></div>
@@ -862,7 +862,11 @@ $("fin").onclick=function(){
  showCert(name,SC);
 };
 function fitCert(){var w=Math.min(window.innerWidth-24,1123),k=w/1123;$("cert").style.transform="scale("+k+")";var b=$("certbox");b.style.width=1123*k+"px";b.style.height=794*k+"px"}
-function showCert(name,sc){$("cname").textContent=name;$("cscore").textContent="Score: "+sc+" / "+TOT;var d=new Date();$("cdate").textContent="Date: "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();$("certov").style.display="block";fitCert();window.scrollTo(0,0)}
+function showCert(name,sc){
+ $("cname").textContent=name;$("cscore").textContent="Score: "+sc+" / "+TOT;
+ var _pct=TOT?Math.round(sc*100/TOT):0;
+ var _msg=_pct>=90?"Excellent work!":_pct>=70?"Good job!":_pct>=50?"Well done, keep going!":"Keep practising, you'll get there!";
+ var _cm=$("ctmsg");if(_cm)_cm.textContent=_msg;var d=new Date();$("cdate").textContent="Date: "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();$("certov").style.display="block";fitCert();window.scrollTo(0,0)}
 $("cprint").onclick=function(){var k=$("cert").style.transform;$("cert").style.transform="none";$("certbox").style.width="297mm";$("certbox").style.height="210mm";document.body.classList.add("certprinting");window.print();setTimeout(function(){document.body.classList.remove("certprinting");fitCert()},300)};
 $("cclose").onclick=function(){$("certov").style.display="none"};
 window.addEventListener("resize",function(){if($("certov").style.display==="block")fitCert()});

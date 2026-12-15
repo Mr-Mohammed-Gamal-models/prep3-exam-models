@@ -854,7 +854,7 @@ $("fin").onclick=function(){
  if(!name){alert("Please write your name first ");$("nm").focus();window.scrollTo(0,0);return}
  var pct=Math.round(SC*100/TOT),ch=pct>=90?"Excellent! ":pct>=70?"Very good! ":pct>=50?"Good, keep trying! ":"Let us study more! ";
  var r=$("result");r.style.display="block";
- r.innerHTML="<div style='font-size:30px'>"+esc(name)+"</div><div class=\"big\">"+SC+" / "+TOT+"</div><div style='font-size:26px'>"+ch+"</div>"+(WRONG.length?'':"<p style='font-size:26px'>No mistakes! \u2714</p>");
+ r.innerHTML="<div style='font-size:30px'>"+esc(name)+"</div><div class=\"big\">"+SC+" / "+TOT+"</div><div style='font-size:26px'>"+ch+"</div>"+(SC>=TOT?"<p style='font-size:26px'>No mistakes! \u2714</p>":"");
  r.scrollIntoView({behavior:"smooth"});
  r.innerHTML+='<button class="btn" id="vc" style="margin-top:10px"> Show my certificate</button> <button class="btn gray" id="again" style="margin-top:10px"> Try again</button>';
  $("vc").onclick=function(){showCert(name,SC)};
@@ -931,7 +931,8 @@ window.onhashchange=route;route();
   var M=model(n),box=$('p3review');
   if(!box)return;
   var h='<h3>What to review</h3>';
-  if(!WRONG.length){h+='<div class="p3good">No mistakes. Every question was right.</div>'}
+  if(SC>=TOT){h+='<div class="p3good">No mistakes. Every question was right.</div>'}
+  else if(!WRONG.length){h+='<div class="hint" style="margin-bottom:8px;font-size:22px">You scored '+SC+' of '+TOT+'. Some questions were left unanswered, so there is nothing to review yet.</div>'}
   else{
    h+='<div class="hint" style="margin-bottom:8px;font-size:22px">'+WRONG.length+' to look at again.</div>';
    WRONG.forEach(function(s){
@@ -991,7 +992,7 @@ window.onhashchange=route;route();
    paint();
    if(TLEFT%5===0)save();
   },1000);
-  var b=$('p3timer');b.textContent='Stop timer';b.className='on';
+  var b=$('p3timer');if(b){b.textContent='Stop timer';b.className='on'}
  }
  function paint(){
   var m=Math.floor(TLEFT/60),s=TLEFT%60;
@@ -1012,11 +1013,10 @@ window.onhashchange=route;route();
   if($('p3tools'))return;
   var host=document.querySelector('#exam .name');
   var d=document.createElement('div');d.className='p3tools';d.id='p3tools';
-  d.innerHTML='<button id="p3timer">Start 30-minute timer</button><span id="p3clock" style="display:none"></span>'+
+  d.innerHTML='<span id="p3clock" style="display:none"></span>'+
               '<button id="p3print" class="gray">Print / save as PDF</button>'+
               '<button id="p3share" class="gray">Share</button><span id="p3saved"></span>';
   host.parentNode.insertBefore(d,host.nextSibling);
-  $('p3timer').onclick=function(){ if(TRUN){stopTimer()} else {startTimer(30*60)} };
   $('p3print').onclick=function(){ paper(N); document.body.classList.add('p3printing'); setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('p3printing')},400)},50) };
   $('p3share').onclick=function(){
    var url=location.origin+location.pathname+'#m='+N;

@@ -880,6 +880,7 @@ function showStart(n){
  var has=!!(st&&((st.log&&st.log.length)||(st.name&&String(st.name).trim())));
  $("stnote").style.display=has?"block":"none";
  window.scrollTo(0,0);
+ try{if(window.p3ModelEntered)window.p3ModelEntered(n)}catch(e){}
 }
 function route(){var m=/m=(\d+)/.exec(location.hash);var n=m?parseInt(m[1],10):0;if(n>=1&&n<=MODELS.length){showStart(n)}else{$("home").style.display="block";$("exam").style.display="none";$("exam").classList.remove("prestart")}}
 $("stgo").onclick=function(){var m=/m=(\d+)/.exec(location.hash);var n=m?parseInt(m[1],10):0;if(!n)return;$("exam").classList.remove("prestart");build(n);window.scrollTo(0,0)};
@@ -891,7 +892,7 @@ window.onhashchange=route;route();
 <script>
 (function(){
  var STORE='p3v1_';
- var LOG=[], N=0, TIMER=null, TLEFT=0, TRUN=false, TICK=null;
+ var LOG=[], N=0, TIMER=null, TLEFT=0, TRUN=false, TICK=null, ENTERED_AT=0;
 
  function model(n){for(var i=0;i<MODELS.length;i++)if(MODELS[i].n===n)return MODELS[i];return null}
  function q(sel,root){return (root||document).querySelector(sel)}
@@ -1115,6 +1116,24 @@ window.onhashchange=route;route();
   }catch(e){ done(false) }
  }
 
+ function autoSend(n){
+  try{ if(localStorage.getItem('p3sent_'+n)==='1')return }catch(e){}
+  var name=((($('nm')||{}).value)||'').trim();
+  if(!name)return;
+  try{localStorage.setItem('p3sent_'+n,'1')}catch(e){}
+  var payload={name:name,model:n,score:SC,total:TOT};
+  try{ post(payload).then(function(){},function(){ q_push(payload) }) }catch(e){ q_push(payload) }
+ }
+
+ function p3ModelEntered(n){
+  try{
+   var st=JSON.parse(localStorage.getItem(STORE+n)||'null');
+   if(st&&st.timer&&st.timer.run&&st.timer.left>0){ENTERED_AT=0;return}
+   ENTERED_AT=Date.now();
+  }catch(e){ENTERED_AT=Date.now()}
+ }
+ window.p3ModelEntered=p3ModelEntered;
+
  function afterBuild(n){
   N=n;LOG=[];stopTimer(true);
   try{ toolbar() }catch(e){}
@@ -1127,6 +1146,14 @@ window.onhashchange=route;route();
     if(st.timer&&st.timer.run&&st.timer.left>0){startTimer(st.timer.left)}
    }
   }catch(e){}
+  try{
+   if(!TRUN){
+    var _el=ENTERED_AT?Math.floor((Date.now()-ENTERED_AT)/1000):0;
+    var _left=30*60-_el; if(_left<300)_left=300;
+    startTimer(_left);
+   }
+  }catch(e){}
+  ENTERED_AT=0;
   try{p3name();p3progress()}catch(e){}
  }
 
@@ -1180,7 +1207,7 @@ window.onhashchange=route;route();
    if(t.closest('#q7')&&/^Check my writing/.test(txt)){
     LOG.push({k:'wr',text:q('#q7 textarea').value,ticks:[]});save();return;
    }
-   if(t.id==='fin'){setTimeout(function(){try{review(N)}catch(e){};try{resultsBox(N)}catch(e){}},30);return}
+   if(t.id==='fin'){setTimeout(function(){try{review(N)}catch(e){};try{autoSend(N)}catch(e){};try{resultsBox(N)}catch(e){}},30);return}
   }
   }catch(err){}
   // writing criteria ticks

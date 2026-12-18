@@ -1123,15 +1123,33 @@ window.onhashchange=route;route();
  function q_push(p){try{var q=JSON.parse(localStorage.getItem(QUEUE)||'[]');q.push(p);localStorage.setItem(QUEUE,JSON.stringify(q))}catch(e){}}
  function q_all(){try{return JSON.parse(localStorage.getItem(QUEUE)||'[]')}catch(e){return []}}
  function q_set(a){try{localStorage.setItem(QUEUE,JSON.stringify(a))}catch(e){}}
+ /* One POST, one honest answer.
+    'sent'     the sheet answered that it saved the row
+    'rejected' the server answered and did not save it
+    'offline'  the phone was not connected, so nothing was sent
+    'unclear'  no readable answer, so we do not know */
  function post(p){
-  return fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+  return fetch(SHEET_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+   .then(function(r){
+     return r.text().then(function(t){
+       if(!r.ok)return 'rejected';
+       var j=null;try{j=JSON.parse(t)}catch(e){}
+       if(j&&typeof j==='object'){
+         if(j.ok===false||j.error)return 'rejected';
+         return 'sent';
+       }
+       if(/<html|<body|script function not found/i.test(t||''))return 'rejected';
+       return 'unclear';
+     });
+   },function(){return navigator.onLine===false?'offline':'unclear'});
  }
+ function q_drop(p){try{q_set(q_all().filter(function(x){return JSON.stringify(x)!==JSON.stringify(p)}))}catch(e){}}
+ function q_has(p){try{return q_all().some(function(x){return JSON.stringify(x)===JSON.stringify(p)})}catch(e){return false}}
  function flushQueue(){
   var a=q_all(); if(!a.length)return;
   a.forEach(function(p){
-   var key=JSON.stringify(p);
-   try{post(p).then(function(){
-     q_set(q_all().filter(function(x){return JSON.stringify(x)!==key}));
+   try{post(p).then(function(v){
+     if(v==='sent') q_drop(p);
    },function(){})}catch(e){}
   });
  }
@@ -1154,6 +1172,7 @@ window.onhashchange=route;route();
   res.parentNode.insertBefore(box,res.nextSibling);
   var b=document.getElementById('p3sendbtn');
   if(b){b.onclick=function(){sendResult(n)}}
+  try{ if(q_has({name:name,model:n,score:SC,total:TOT})){var nt0=document.getElementById('p3sendnote'); if(nt0)nt0.textContent='Not sent yet. Press Send my result.';} }catch(e){}
  }
 
  function sendResult(n){
@@ -1164,28 +1183,57 @@ window.onhashchange=route;route();
   if(!name){ if(note)note.textContent='Write your name first.'; if(nm2)nm2.focus(); return }
   b.disabled=true; if(note)note.textContent='Sending...';
   var payload={name:name,model:n,score:SC,total:TOT};
-  var done=function(okSend){
-   if(okSend){
-    try{localStorage.setItem('p3sent_'+n,'1')}catch(e){}
-    if(note)note.textContent='Sent to Mr Mohammed. Thank you!';
-    if(nm2&&nm2.parentNode)nm2.parentNode.removeChild(nm2);
-   } else {
-    q_push(payload);
-    if(note)note.textContent='Saved. It will be sent next time you open the page.';
-   }
-  };
   try{
-   post(payload).then(function(){done(true)},function(){done(false)});
-  }catch(e){ done(false) }
+   post(payload).then(function(v){
+    if(v==='sent'){
+     try{localStorage.setItem('p3sent_'+n,'1')}catch(e){}
+     q_drop(payload);
+     if(note)note.textContent='Sent to Mr Mohammed. Thank you!';
+     if(nm2&&nm2.parentNode)nm2.parentNode.removeChild(nm2);
+    } else if(v==='rejected'){
+     b.disabled=false;
+     if(note)note.textContent='He did not get it. Press Send my result again.';
+    } else if(v==='offline'){
+     q_push(payload); b.disabled=false;
+     if(note)note.textContent='No internet now. Your result is saved and will send when you are back online.';
+    } else {
+     q_push(payload); b.disabled=false;
+     if(note)note.textContent='We could not confirm it reached him. It will try again next time you open the page.';
+    }
+   },function(){
+    q_push(payload); b.disabled=false;
+    if(note)note.textContent='We could not confirm it reached him. It will try again next time you open the page.';
+   });
+  }catch(e){ q_push(payload); b.disabled=false; if(note)note.textContent='We could not confirm it reached him. It will try again next time you open the page.' }
  }
 
  function autoSend(n){
   try{ if(localStorage.getItem('p3sent_'+n)==='1')return }catch(e){}
   var name=((($('nm')||{}).value)||'').trim();
   if(!name)return;
-  try{localStorage.setItem('p3sent_'+n,'1')}catch(e){}
   var payload={name:name,model:n,score:SC,total:TOT};
-  try{ post(payload).then(function(){},function(){ q_push(payload) }) }catch(e){ q_push(payload) }
+  var say=function(txt){try{var nt=document.getElementById('p3sendnote'); if(nt)nt.textContent=txt}catch(e){}};
+  try{
+   post(payload).then(function(v){
+    if(v==='sent'){
+     try{localStorage.setItem('p3sent_'+n,'1')}catch(e){}
+     q_drop(payload);
+     say('Sent to Mr Mohammed. Thank you!');
+     try{resultsBox(n)}catch(e){}
+    } else if(v==='rejected'){
+     say('Your result did not reach Mr Mohammed. Press Send my result.');
+    } else if(v==='offline'){
+     q_push(payload);
+     say('No internet now. Your result is saved and will send when you are back online.');
+    } else {
+     q_push(payload);
+     say('We could not confirm it reached him. It will try again next time you open the page.');
+    }
+   },function(){
+    q_push(payload);
+    say('We could not confirm it reached him. It will try again next time you open the page.');
+   });
+  }catch(e){ q_push(payload) }
  }
 
  function p3ModelEntered(n){

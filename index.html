@@ -1005,7 +1005,7 @@ window.onhashchange=route;route();
    });
   }
   if(WSCORED){
-   h+='<div class="p3row"><div class="p3lbl">7</div><div><div class="p3q">Writing: '+esc(M.q7.topic)+'</div><div class="p3a">You got '+WSCORED.marks+' of 5. '+WSCORED.n+' words, '+WSCORED.sents+' sentences, '+WSCORED.found.length+' useful word(s).</div></div></div>';
+   h+='<div class="p3row"><div class="p3lbl">7</div><div><div class="p3q">Writing: '+esc(M.q7.topic)+'</div><div style="font-size:15px;line-height:1.55;font-weight:600;color:'+(WSCORED.marks>=5?'#0C8F63':'#B4552F')+'">Writing: '+WSCORED.marks+' / 5 &middot; '+WSCORED.n+' words &middot; '+WSCORED.sents+' sentences &middot; '+WSCORED.found.length+' useful word(s)</div></div></div>';
   }
   box.innerHTML=h;box.style.display='block';
  }

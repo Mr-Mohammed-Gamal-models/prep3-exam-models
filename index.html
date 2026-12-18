@@ -1166,7 +1166,7 @@ window.onhashchange=route;route();
    inner+='<span id="p3sendnote" class="hint">Already sent. Thank you!</span>';
   } else {
    if(!name){inner+='<div style="margin-bottom:6px">Write your name so your teacher knows who sent it:</div><input id="p3name2" placeholder="Your name" style="font-size:22px;padding:8px;border:3px solid #7c3aed;border-radius:12px;font-weight:bold;color:#243056;margin-bottom:8px;width:100%;max-width:360px">'}
-   inner+='<button class="btn sm" id="p3sendbtn">Send my result</button> <span id="p3sendnote" class="hint"></span>';
+   inner+='<button class="btn sm" id="p3sendbtn">Send my result</button><div id="p3sendnote" class="hint" style="display:block;margin-top:8px"></div>';
   }
   box.innerHTML=inner;
   res.parentNode.insertBefore(box,res.nextSibling);

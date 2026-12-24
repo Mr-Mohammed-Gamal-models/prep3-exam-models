@@ -1032,7 +1032,7 @@ function dialogQ(host,dg,tag){
   show.onclick=function(){reveal()};
  }
  function judgeAll(){
-  return ins.map(function(inp,i){
+  return Array.prototype.map.call(ins,function(inp,i){
    var model=dg.ans[i];
    if(!model)return null;
    return markByWords(inp.value||"",model);

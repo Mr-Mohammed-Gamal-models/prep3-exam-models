@@ -651,6 +651,13 @@ a.wa{background:#12B981!important;border:0!important;border-radius:999px!importa
 .anserr{margin-top:8px;font-size:19px;font-weight:800;color:#B42318;background:#FDECEC;border-radius:12px;padding:8px 12px}
 .lockedline{margin-top:10px;font-size:19px;font-weight:800;color:#7A5A00;background:#FFF6DA;border:2px solid #EFD9A8;border-radius:12px;padding:8px 12px}
 .ansbox .btn.sm[disabled]{opacity:.45}
+
+.verdict{margin-top:10px;font-size:19px;line-height:1.55;font-weight:700;border-radius:12px;padding:9px 12px;direction:rtl;text-align:right}
+.verdict.ok{background:#E6F7EE;color:#0C6B45;border:2px solid #A9E3C6}
+.verdict.no{background:#FDECEC;color:#A3231B;border:2px solid #F3BEBB}
+.verdict b{display:block;font-size:20px;margin-bottom:2px}
+.vwords{font-weight:600;font-size:17px;opacity:.9;direction:ltr;text-align:left;margin-top:4px}
+.dverdict .verdict{font-size:17px;padding:6px 10px;margin-top:6px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700&display=swap" rel="stylesheet"></head><body>
 <div class="wrap">
 <header class="hero vF" id="p3hero">
@@ -766,6 +773,7 @@ function lkGet(tag){return LKM[tag]||null}
 function lkAnswer(tag,v){var r=LKM[tag]||{};LKM[tag]={v:v,shown:!!r.shown,mark:(r.mark===undefined?null:r.mark)};lkSave()}
 function lkMark(tag,m){var r=LKM[tag]||{};r.mark=m;LKM[tag]=r;lkSave()}
 function lkShow(tag){var r=LKM[tag]||{};r.shown=true;LKM[tag]=r;lkSave()}
+function lkRes(tag,res){var r=LKM[tag]||{};r.res=res;LKM[tag]=r;lkSave()}
 function lkBox(host){
  var w=document.createElement('div');w.className='ansbox';
  var l=document.createElement('div');l.className='anslabel';l.textContent='اكتب إجابتك هنا:';
@@ -787,6 +795,33 @@ function containsAns(val,ans){
   for(var t=0;t<vs.length;t++){if((' '+vs[t]+' ').indexOf(' '+w+' ')>-1)return true}}
  return false;
 }
+/* ===== تصحيح تلقائي: ٤ كلمات مشتركة مع الإجابة النموذجية ===== */
+var STOPW2="a an the and or but to of in on at for with is are was were be been being am do does did not no it its this that these those he she they we you i his her their our your my me him them us as by from about into than then so because if when while what which who whom how why where all any some more most very can could will would should must may might have has had also there here one two three four".split(" ");
+var CONTR={"i'd":"i would","i've":"i have","i'm":"i am","i'll":"i will","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","hadn't":"had not","couldn't":"could not","shouldn't":"should not","wouldn't":"would not","it's":"it is","that's":"that is","there's":"there is","let's":"let us","he's":"he is","she's":"she is","they're":"they are","we're":"we are","you're":"you are","they've":"they have","we've":"we have","you've":"you have"};
+function ansWords(t){var n=norm(t)||"";if(!n)return [];n=n.replace(/[a-z]+(?:'[a-z]+)?/g,function(w){return CONTR[w]||w});return n.split(" ").filter(function(w){return w.length>0})}
+function ansContent(t){
+ var all=ansWords(t),c=all.filter(function(w){return STOPW2.indexOf(w)<0});
+ if(!c.length)c=all;
+ var out=[];c.forEach(function(w){if(out.indexOf(w)<0)out.push(w)});
+ return out;
+}
+function markByWords(student,model){
+ var mw=ansContent(model),sw=ansWords(student),hit=[];
+ mw.forEach(function(w){if(sw.indexOf(w)>-1)hit.push(w)});
+ var need=mw.length<4?mw.length:4;if(need<1)need=1;
+ return {hit:hit,need:need,ok:hit.length>=need,total:mw.length,exact:false};
+}
+function verdictHTML(r){
+ if(!r)return "";
+ if(r.exact){
+  return '<div class="verdict ok"><b>✓ الموقع حسبها صح</b> إجابتك مطابقة للإجابة النموذجية.</div>';
+ }
+ var h='<div class="verdict '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✓ الموقع حسبها صح':'✗ الموقع حسبها غلط')+'</b> '+
+  'إجابتك فيها '+r.hit.length+' كلمة من الإجابة النموذجية، والمطلوب '+r.need+'.';
+ if(r.total<4)h+=' (الإجابة النموذجية قصيرة، فالمطلوب '+r.need+' بس)';
+ if(r.hit&&r.hit.length)h+='<div class="vwords">الكلمات اللي اتطابقت: '+esc(r.hit.slice(0,8).join(", "))+'</div>';
+ return h+'</div>';
+}
 function openQ(host,q,ans,tag,marks,x){
  var d=document.createElement("div");d.className="cell";d.style.cssText="margin:12px 0;text-align:left;min-width:0";
  var saved=lkGet(tag);
@@ -794,14 +829,16 @@ function openQ(host,q,ans,tag,marks,x){
  var wrap=lkBox(d);
  var ta=document.createElement("textarea");ta.className="ta ans";ta.rows=2;ta.placeholder="Write your answer here";
  wrap.appendChild(ta);
+ var vd=document.createElement("div");wrap.appendChild(vd);
  var fb=document.createElement("div");fb.className="fb";fb.style.display="none";wrap.appendChild(fb);
  var row=lkRow(wrap),show=lkBtn("شوف الإجابة");
+ function applyMark(r){
+  if(r.ok){SC+=marks;d.classList.add("ok-card")}else{WRONG.push(tag+" \u2192 "+ans);d.classList.add("no-card")}
+  vd.innerHTML=verdictHTML(r);updateScore();
+ }
  function reveal(){
   fb.style.display="block";
-  fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(ans)+'</div>'+why(x)+'<div style="margin-top:8px;font-size:24px">Was your answer close to this?</div><div style="margin-top:6px"><button class="tick">\u2713 Yes, I got it</button> <button class="cross">\u2717 I missed it</button></div>';
-  var y=fb.querySelector(".tick"),n2=fb.querySelector(".cross");
-  y.onclick=function(){SC+=marks;y.disabled=true;n2.disabled=true;d.classList.add("ok-card");toast(true);updateScore();lkMark(tag,'y')};
-  n2.onclick=function(){y.disabled=true;n2.disabled=true;d.classList.add("no-card");WRONG.push(tag+" \u2192 "+ans);toast(false);updateScore();lkMark(tag,'n')};
+  fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(ans)+'</div>'+why(x);
   lkShow(tag);show.disabled=true;
  }
  function lockUI(){
@@ -813,12 +850,8 @@ function openQ(host,q,ans,tag,marks,x){
  if(saved){
   ta.value=saved.v||"";
   lockUI();
-  if(saved.shown){
-   reveal();
-   if(saved.mark==='y'){SC+=marks;d.classList.add("ok-card")}
-   else if(saved.mark==='n'){WRONG.push(tag+" \u2192 "+ans);d.classList.add("no-card")}
-   updateScore();
-  }
+  if(saved.res)applyMark(saved.res);
+  if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
   row.appendChild(c);row.appendChild(lkHint("اكتب إجابتك الأول، وبعد ما تأكدها مش هتقدر تعدلها."));
@@ -828,9 +861,11 @@ function openQ(host,q,ans,tag,marks,x){
    var v=(ta.value||"").trim();
    if(!v){err.style.display="block";ta.focus();return}
    err.style.display="none";
-   lkAnswer(tag,v);
+   var r=markByWords(v,ans);
+   lkAnswer(tag,v);lkMark(tag,r.ok?'y':'n');lkRes(tag,r);
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
+   applyMark(r);
   };
  }
  host.appendChild(d);
@@ -845,22 +880,21 @@ function rewriteQ(host,it,tag){
  var inp=document.createElement("input");inp.className="num wide ans";inp.placeholder="Write your answer here";
  inp.setAttribute("autocapitalize","none");inp.setAttribute("autocomplete","off");inp.setAttribute("autocorrect","off");inp.setAttribute("spellcheck","false");
  wrap.appendChild(inp);
+ var vd=document.createElement("div");wrap.appendChild(vd);
  var fb=document.createElement("div");fb.className="fb";wrap.appendChild(fb);
  var row=lkRow(wrap),show=lkBtn("شوف الإجابة");
- function isOk(v){
+ function judge(v){
   var nv=norm(v);
-  return it.acc.some(function(a){return norm(a)===nv})||!!(it.re&&new RegExp(it.re,"i").test(v.trim().replace(/\s+/g," ")));
+  var exact=it.acc.some(function(a){return norm(a)===nv})||!!(it.re&&new RegExp(it.re,"i").test(v.trim().replace(/\s+/g," ")));
+  if(exact)return {hit:[],need:0,total:0,ok:true,exact:true};
+  return markByWords(v,it.ans);
  }
- function applyMark(m){
-  if(m==='y'){SC+=1;inp.classList.add("ok");d.classList.add("ok-card");fb.innerHTML='<span class="good">Correct! \u2713</span>'}
-  else if(m==='n'){inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans);fb.innerHTML='<span class="bad">\u2717 \u0645\u0641\u064a\u0634 \u062f\u0631\u062c\u0629</span>'}
-  updateScore();
+ function applyMark(r){
+  if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
+  vd.innerHTML=verdictHTML(r);updateScore();
  }
  function reveal(){
-  fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x)+'<div style="margin-top:8px;font-size:24px">Is your sentence right too?</div><div style="margin-top:6px"><button class="tick">\u2713 Mine is correct</button> <button class="cross">\u2717 I missed it</button></div>';
-  var y=fb.querySelector(".tick"),n2=fb.querySelector(".cross");
-  y.onclick=function(){SC+=1;y.disabled=true;n2.disabled=true;d.classList.add("ok-card");toast(true);updateScore();lkMark(tag,'y')};
-  n2.onclick=function(){y.disabled=true;n2.disabled=true;WRONG.push(tag+" \u2192 "+it.ans);toast(false);updateScore();lkMark(tag,'n')};
+  fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x);
   lkShow(tag);show.disabled=true;
  }
  function lockUI(){
@@ -872,7 +906,7 @@ function rewriteQ(host,it,tag){
  if(saved){
   inp.value=saved.v||"";
   lockUI();
-  if(saved.mark)applyMark(saved.mark);
+  if(saved.res)applyMark(saved.res);
   if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
@@ -883,12 +917,12 @@ function rewriteQ(host,it,tag){
    var v=(inp.value||"").trim();
    if(!v){err.style.display="block";inp.focus();return}
    err.style.display="none";
-   var m=isOk(v)?'y':'n';
-   lkAnswer(tag,v);lkMark(tag,m);
+   var r=judge(v);
+   lkAnswer(tag,v);lkMark(tag,r.ok?'y':'n');lkRes(tag,r);
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
-   applyMark(m);
-   toast(m==='y');
+   applyMark(r);
+   toast(r.ok);
   };
  }
  host.appendChild(d);
@@ -903,21 +937,25 @@ function formQ(host,it,tag){
  var inp=document.createElement("input");inp.className="num wide ans";inp.placeholder="Write your answer here";
  inp.setAttribute("autocapitalize","none");inp.setAttribute("autocomplete","off");inp.setAttribute("autocorrect","off");inp.setAttribute("spellcheck","false");
  wrap.appendChild(inp);
+ var vd=document.createElement("div");wrap.appendChild(vd);
  var fb=document.createElement("div");fb.className="fb";wrap.appendChild(fb);
  var row=lkRow(wrap),show=lkBtn("شوف الإجابة");
- function isOk(v){
-  return it.acc.some(function(a){return containsAns(v,a)});
+ function judge(v){
+  var best=null;
+  var list=[it.ans].concat(it.acc||[]);
+  list.forEach(function(a){
+   if(a===undefined||a===null||a==="")return;
+   var r=markByWords(v,a);
+   if(!best||r.hit.length>best.hit.length)best=r;
+  });
+  return best||markByWords(v,it.ans);
  }
- function applyMark(m){
-  if(m==='y'){SC+=1;inp.classList.add("ok");d.classList.add("ok-card");fb.innerHTML='<span class="good">Correct! \u2713</span>'}
-  else if(m==='n'){inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans);fb.innerHTML='<span class="bad">\u2717 \u0645\u0641\u064a\u0634 \u062f\u0631\u062c\u0629</span>'}
-  updateScore();
+ function applyMark(r){
+  if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
+  vd.innerHTML=verdictHTML(r);updateScore();
  }
  function reveal(){
-  fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x)+'<div style="margin-top:8px;font-size:24px">Is your answer right too?</div><div style="margin-top:6px"><button class="tick">\u2713 Mine is correct</button> <button class="cross">\u2717 I missed it</button></div>';
-  var y=fb.querySelector(".tick"),n2=fb.querySelector(".cross");
-  y.onclick=function(){SC+=1;y.disabled=true;n2.disabled=true;d.classList.add("ok-card");toast(true);updateScore();lkMark(tag,'y')};
-  n2.onclick=function(){y.disabled=true;n2.disabled=true;WRONG.push(tag+" \u2192 "+it.ans);toast(false);updateScore();lkMark(tag,'n')};
+  fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x);
   lkShow(tag);show.disabled=true;
  }
  function lockUI(){
@@ -929,7 +967,7 @@ function formQ(host,it,tag){
  if(saved){
   inp.value=saved.v||"";
   lockUI();
-  if(saved.mark)applyMark(saved.mark);
+  if(saved.res)applyMark(saved.res);
   if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
@@ -940,12 +978,12 @@ function formQ(host,it,tag){
    var v=(inp.value||"").trim();
    if(!v){err.style.display="block";inp.focus();return}
    err.style.display="none";
-   var m=isOk(v)?'y':'n';
-   lkAnswer(tag,v);lkMark(tag,m);
+   var r=judge(v);
+   lkAnswer(tag,v);lkMark(tag,r.ok?'y':'n');lkRes(tag,r);
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
-   applyMark(m);
-   toast(m==='y');
+   applyMark(r);
+   toast(r.ok);
   };
  }
  host.appendChild(d);
@@ -958,7 +996,7 @@ function dialogQ(host,dg,tag){
  if(miss.length)h+='<div class="hint" style="margin-bottom:8px">The answer key does not give the answer for blank '+miss.join(", ")+', so this question is marked out of '+dg.ans.filter(function(a){return a}).length+'.</div>';
  h+='<div class="anslabel">اكتب إجابتك هنا:</div>';
  dg.lines.forEach(function(l){
-  if(l.b!==undefined){h+='<div style="margin:10px 0"><b>'+esc(l.w)+':</b> '+(l.pre?esc(l.pre)+' ':'')+'<input class="num wide ans" style="width:auto;min-width:250px;max-width:100%" data-b="'+l.b+'" placeholder="Write your answer here" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false">'+(l.post?' <span style="white-space:nowrap">'+esc(l.post)+'</span>':'')+'</div>'}
+  if(l.b!==undefined){h+='<div style="margin:10px 0"><b>'+esc(l.w)+':</b> '+(l.pre?esc(l.pre)+' ':'')+'<input class="num wide ans" style="width:auto;min-width:250px;max-width:100%" data-b="'+l.b+'" placeholder="Write your answer here" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false">'+(l.post?' <span style="white-space:nowrap">'+esc(l.post)+'</span>':'')+'<div class="dverdict" data-v="'+l.b+'"></div></div>'}
   else{h+='<div style="margin:10px 0"><b>'+esc(l.w)+':</b> '+esc(l.t)+'</div>'}
  });
  h+='<div class="ansrow" id="dlgrow"></div><div class="fb"></div>';
@@ -967,26 +1005,24 @@ function dialogQ(host,dg,tag){
  var fb=box.querySelector(".fb"),ins=box.querySelectorAll("input"),row=box.querySelector("#dlgrow");
  var show=lkBtn("شوف الإجابة");
  var mx=dg.max||4;
- function applyMark(g){
-  if(g===null||g===undefined)return;
-  SC+=g;box.classList.add(g===mx?"ok-card":"no-card");
-  if(g<mx)WRONG.push(tag+" \u2192 "+g+"/"+mx+" correct");
+ function applyMarks(results){
+  var got=0;
+  ins.forEach(function(inp,i){
+   var r=results[i];
+   var cell=box.querySelector('.dverdict[data-v="'+inp.getAttribute("data-b")+'"]');
+   if(!r){if(cell)cell.innerHTML="";return}
+   if(cell)cell.innerHTML=verdictHTML(r);
+   if(r.ok){got++;inp.classList.add("ok")}else{inp.classList.add("no")}
+  });
+  SC+=got;box.classList.add(got===mx?"ok-card":"no-card");
+  if(got<mx)WRONG.push(tag+" \u2192 "+got+"/"+mx+" correct");
   updateScore();
  }
  function reveal(){
   var hh='<div style="margin-top:10px;font-size:26px"><b>Model answers:</b></div>';
   dg.ans.forEach(function(a,i){hh+='<div class="model" style="margin:6px 0">('+(i+1)+') '+(a?esc(a):'<i>the answer key does not give this one</i>')+'</div>'+((dg.x&&dg.x[i])?'<div class="why" dir="rtl"><b style="color:#7c3aed">\u0644\u064a\u0647\u061f </b>'+esc(dg.x[i])+'</div>':'')});
   if(mx<4)hh+='<div class="hint" style="margin-top:8px">The answer key leaves one blank empty, so this question is marked out of '+mx+'.</div>';
-  hh+='<div style="margin-top:10px;font-size:24px">How many were close to the model answers? Write the number and press Go.</div><div style="margin-top:6px"><select class="sel2"><option value="">?</option>';
-  for(var qi=0;qi<=mx;qi++)hh+='<option>'+qi+'</option>';
-  hh+='</select> <button class="btn sm">Go</button></div>';
   fb.innerHTML=hh;
-  var sel=fb.querySelector("select"),go=fb.querySelector("button");
-  go.onclick=function(){
-   if(sel.value===""){alert("Choose a number from 0 to "+mx);return}
-   var g=parseInt(sel.value,10);go.disabled=true;sel.disabled=true;
-   applyMark(g);lkMark(tag,g);toast(g===mx);
-  };
   lkShow(tag);show.disabled=true;
  }
  function lockUI(){
@@ -995,11 +1031,18 @@ function dialogQ(host,dg,tag){
   row.innerHTML="";row.appendChild(show);show.disabled=false;
   show.onclick=function(){reveal()};
  }
+ function judgeAll(){
+  return ins.map(function(inp,i){
+   var model=dg.ans[i];
+   if(!model)return null;
+   return markByWords(inp.value||"",model);
+  });
+ }
  if(saved){
   var vals=saved.v||[];
   ins.forEach(function(x,i){x.value=vals[i]||""});
   lockUI();
-  if(saved.mark!==null&&saved.mark!==undefined)applyMark(saved.mark);
+  if(saved.res)applyMarks(saved.res);
   if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
@@ -1011,9 +1054,12 @@ function dialogQ(host,dg,tag){
    for(var i=0;i<ins.length;i++){var v=(ins[i].value||"").trim();vals2.push(v);if(!v)empty=true}
    if(empty){err.style.display="block";return}
    err.style.display="none";
-   lkAnswer(tag,vals2);
+   var results=judgeAll();
+   lkAnswer(tag,vals2);lkRes(tag,results);
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
+   applyMarks(results);
+   toast(results.filter(function(r){return r&&r.ok}).length===mx);
   };
  }
 }

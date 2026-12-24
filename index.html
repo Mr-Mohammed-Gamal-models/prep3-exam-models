@@ -669,8 +669,8 @@ a.wa{background:#12B981!important;border:0!important;border-radius:999px!importa
 <div id="home"><div class="note">Choose a model. There are 15 models, each one is a full exam out of 30 marks. </div><div class="mgrid" id="mg"></div>
 <div class="hiw"><div class="hiwt">How it works</div><div class="step"><span class="sn">1</span><div><b>Pick a model</b><span>Choose one of the 15 models. Each one is a full exam.</span></div></div><div class="step"><span class="sn">2</span><div><b>Answer the questions</b><span>Multiple choice and grammar are marked for you. For a written answer, look at the model answer, then be honest with yourself.</span></div></div><div class="step"><span class="sn">3</span><div><b>See your score and your mistakes</b><span>You get your marks, a review of every mistake, and a certificate.</span></div></div></div></div>
 <div id="exam" style="display:none">
-<div id="p3bar"><div class="pbr1"><span id="p3bname">Your name</span><span id="p3bscore">&#9733; 0 / 30</span></div><div class="pbr2"><span id="p3bprog">answered 0 of 23</span><span id="p3bclock" style="display:none">&#9201; 30:00</span></div><div class="pbf"><i id="p3bfill"></i></div></div>
-<div id="start"><div class="stcard"><div class="stk">Exam model</div><div class="stt" id="stt">Model 1</div><div class="sts">English &#8212; 3rd Preparatory</div><div class="strow"><div class="stb"><b id="stq">23</b><span>questions</span></div><div class="stb"><b id="stm">30</b><span>marks</span></div><div class="stb"><b>30</b><span>minutes</span></div></div><div class="stnote" id="stnote" style="display:none">You have saved progress on this model. Press Start to carry on where you stopped.</div><button class="btn stgo" id="stgo">Start the model &#8594;</button><button class="btn sm gray" id="stback">&#8592; All models</button></div></div>
+<div id="p3bar"><div class="pbr1"><span id="p3bname">Your name</span><span id="p3bscore">&#9733; 0 / 30</span></div><div class="pbr2"><span id="p3bprog">answered 0 of 23</span><span id="p3bclock" style="display:none">&#9201; 40:00</span></div><div class="pbf"><i id="p3bfill"></i></div></div>
+<div id="start"><div class="stcard"><div class="stk">Exam model</div><div class="stt" id="stt">Model 1</div><div class="sts">English &#8212; 3rd Preparatory</div><div class="strow"><div class="stb"><b id="stq">23</b><span>questions</span></div><div class="stb"><b id="stm">30</b><span>marks</span></div><div class="stb"><b>40</b><span>minutes</span></div></div><div class="stnote" id="stnote" style="display:none">You have saved progress on this model. Press Start to carry on where you stopped.</div><button class="btn stgo" id="stgo">Start the model &#8594;</button><button class="btn sm gray" id="stback">&#8592; All models</button></div></div>
 <button class="btn sm gray" id="back">&#8592; All models</button>
 <div class="name"><label for="nm">My name:</label><input id="nm" placeholder="Write your name here"><span class="badge b1" id="live">&#9733; 0 / 30</span></div>
 <h2 class="s1"><span id="mt">Model</span><small id="mm">30 marks</small></h2>
@@ -1492,7 +1492,7 @@ window.onhashchange=route;route();
   try{
    if(!TRUN){
     var _el=ENTERED_AT?Math.floor((Date.now()-ENTERED_AT)/1000):0;
-    var _left=30*60-_el; if(_left<300)_left=300;
+    var _left=40*60-_el; if(_left<300)_left=300;
     startTimer(_left);
    }
   }catch(e){}

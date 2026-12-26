@@ -798,7 +798,7 @@ function containsAns(val,ans){
 /* ===== تصحيح تلقائي: ٤ كلمات مشتركة مع الإجابة النموذجية ===== */
 var STOPW2="a an the and or but to of in on at for with is are was were be been being am do does did not no it its this that these those he she they we you i his her their our your my me him them us as by from about into than then so because if when while what which who whom how why where all any some more most very can could will would should must may might have has had also there here one two three four".split(" ");
 var CONTR={"i'd":"i would","i've":"i have","i'm":"i am","i'll":"i will","don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","hadn't":"had not","couldn't":"could not","shouldn't":"should not","wouldn't":"would not","it's":"it is","that's":"that is","there's":"there is","let's":"let us","he's":"he is","she's":"she is","they're":"they are","we're":"we are","you're":"you are","they've":"they have","we've":"we have","you've":"you have"};
-function ansWords(t){var n=norm(t)||"";if(!n)return [];n=n.replace(/[a-z]+(?:'[a-z]+)?/g,function(w){return CONTR[w]||w});return n.split(" ").filter(function(w){return w.length>0})}
+function ansWords(t){var n=norm(t)||"";if(!n)return [];n=n.replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b/g,'can not').replace(/\bshan'?t\b/g,'shall not');n=n.replace(/\b(would|had|could|should|must|did|does|do|is|are|was|were|has|have)n'?t\b/g,'$1 not');n=n.replace(/\b(i|you|we|they|he|she)'?(ll)\b/g,'$1 will').replace(/\b(i|you|we|they)'?(re)\b/g,'$1 are').replace(/\b(i|you|we|they)'?(ve)\b/g,'$1 have').replace(/\bi'?m\b/g,'i am').replace(/\b(i|you|we|they|he|she)'?d\b/g,'$1 would');n=n.replace(/[a-z]+(?:'[a-z]+)?/g,function(w){return CONTR[w]||w});return n.split(" ").filter(function(w){return w.length>0})}
 function ansContent(t){
  var all=ansWords(t),c=all.filter(function(w){return STOPW2.indexOf(w)<0});
  if(!c.length)c=all;
@@ -811,15 +811,50 @@ function markByWords(student,model){
  var need=mw.length<4?mw.length:4;if(need<1)need=1;
  return {hit:hit,need:need,ok:hit.length>=need,total:mw.length,exact:false};
 }
+var GRAMW="if would will shall have has had be been being not by that although because must can could should may might do does did".split(" ");
+function stemW(w){var t=String(w).toLowerCase();if(t.length>4&&/(ing|ed|es)$/.test(t))return t.replace(/(ing|ed|es)$/,"");if(t.length>3&&/s$/.test(t))return t.replace(/s$/,"");return t}
+var STOPJ="a an the and or but to of in on at for with is are was were be been being am do does did not no it its this that these those he she they we you i his her their our your my me him them us as by from about into than then so because if when while what which who whom how why where".split(" ");
+function contentJ(t){var all=ansWords(t),c=all.filter(function(w){return STOPJ.indexOf(w)<0});if(!c.length)c=all;var out=[];c.forEach(function(w){if(out.indexOf(w)<0)out.push(w)});return out}
+function modelPairs(model){var out=[],seen=[];contentJ(model).forEach(function(w){var st=stemW(w);if(seen.indexOf(st)>-1)return;seen.push(st);out.push({w:w,s:st})});return out}
+function studentStems(t){var out=[];ansWords(t).forEach(function(w){var st=stemW(w);if(out.indexOf(st)<0)out.push(st)});return out}
+function gramOf(t){var out=[];ansWords(t).forEach(function(w){if(GRAMW.indexOf(w)>-1&&out.indexOf(w)<0)out.push(w)});return out}
+function judgeAnswer(student,model,kind){
+ var nv=norm(student),nm=norm(model);
+ if(nv&&nv===nm)return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0};
+ var pairs=modelPairs(model),ss=studentStems(student),sw=ansWords(student),mw=ansWords(model);
+ var hit=[],missing=[];
+ pairs.forEach(function(p){if(ss.indexOf(p.s)>-1)hit.push(p.w);else missing.push(p.w)});
+ var needLen;
+ if(kind==="rewrite")needLen=mw.length<=2?1:Math.ceil(mw.length*0.8);
+ else if(kind==="open")needLen=mw.length<=2?1:Math.ceil(mw.length*0.7);
+ else if(kind==="dialog")needLen=Math.max(1,pairs.length);
+ else needLen=mw.length<=2?1:Math.ceil(mw.length*0.6);
+ var short=sw.length<needLen;
+ var gmissing=[];
+ if(kind!=="dialog"){
+  var sg=gramOf(student);
+  gramOf(model).forEach(function(w){if(sg.indexOf(w)<0)gmissing.push(w)});
+ }
+ var ok=(missing.length===0)&&(!short)&&(gmissing.length===0);
+ return {ok:ok,exact:false,hit:hit,missing:missing,gmissing:gmissing,short:short,need:pairs.length,total:pairs.length};
+}
 function verdictHTML(r){
  if(!r)return "";
- if(r.exact){
-  return '<div class="verdict ok"><b>✓ الموقع حسبها صح</b> إجابتك مطابقة للإجابة النموذجية.</div>';
+ if(r.exact)return '<div class="verdict ok"><b>\u2713 \u0627\u0644\u0645\u0648\u0642\u0639 \u062d\u0633\u0628\u0647\u0627 \u0635\u062d</b> \u0625\u062c\u0627\u0628\u062a\u0643 \u0645\u0637\u0627\u0628\u0642\u0629 \u0644\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629.</div>';
+ var parts=[];
+ if(r.ok){parts.push('\u0625\u062c\u0627\u0628\u062a\u0643 \u0641\u064a\u0647\u0627 \u0643\u0644 \u0643\u0644\u0645\u0627\u062a \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629.');}
+ else{
+  if(r.short)parts.push('\u0625\u062c\u0627\u0628\u062a\u0643 \u0623\u0642\u0635\u0631 \u0645\u0646 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629 \u2014 \u0627\u0643\u062a\u0628 \u0627\u0644\u062c\u0645\u0644\u0629 \u0643\u0627\u0645\u0644\u0629.');
+  if(r.gmissing&&r.gmissing.length){
+   if(r.gmissing.indexOf("if")>-1)parts.push('\u0646\u0627\u0642\u0635\u0643 \u062c\u0645\u0644\u0629 \u0627\u0644\u0634\u0631\u0637 (If).');
+   if(r.gmissing.indexOf("would")>-1||r.gmissing.indexOf("will")>-1)parts.push('\u0646\u0627\u0642\u0635\u0643 \u0627\u0644\u062c\u0632\u0621 \u0627\u0644\u062a\u0627\u0646\u064a \u0645\u0646 \u0627\u0644\u062c\u0645\u0644\u0629 (\u0627\u0644\u0646\u062a\u064a\u062c\u0629).');
+  }
+  var shownW=(r.missing||[]).filter(function(w){return w!=="if"&&w!=="would"&&w!=="will"});
+  if(shownW.length)parts.push('\u0646\u0627\u0642\u0635\u0643 \u0643\u0644\u0645\u0627\u062a: '+shownW.slice(0,8).join(", ")+'.');
+  if(!parts.length)parts.push('\u0625\u062c\u0627\u0628\u062a\u0643 \u0645\u0634 \u0645\u0637\u0627\u0628\u0642\u0629 \u0644\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629.');
  }
- var h='<div class="verdict '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'✓ الموقع حسبها صح':'✗ الموقع حسبها غلط')+'</b> '+
-  'إجابتك فيها '+r.hit.length+' كلمة من الإجابة النموذجية، والمطلوب '+r.need+'.';
- if(r.total<4)h+=' (الإجابة النموذجية قصيرة، فالمطلوب '+r.need+' بس)';
- if(r.hit&&r.hit.length)h+='<div class="vwords">الكلمات اللي اتطابقت: '+esc(r.hit.slice(0,8).join(", "))+'</div>';
+ var h='<div class="verdict '+(r.ok?'ok':'no')+'"><b>'+(r.ok?'\u2713 \u0627\u0644\u0645\u0648\u0642\u0639 \u062d\u0633\u0628\u0647\u0627 \u0635\u062d':'\u2717 \u0645\u062a\u062d\u0633\u0628\u062a\u0634 \u2014 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0646\u0627\u0642\u0635\u0629')+'</b> '+esc(parts.join(' '));
+ if(r.hit&&r.hit.length)h+='<div class="vwords">\u0627\u0644\u0643\u0644\u0645\u0627\u062a \u0627\u0644\u0644\u064a \u0627\u062a\u0637\u0627\u0628\u0642\u062a: '+esc(r.hit.slice(0,8).join(", "))+'</div>';
  return h+'</div>';
 }
 function openQ(host,q,ans,tag,marks,x){
@@ -861,7 +896,7 @@ function openQ(host,q,ans,tag,marks,x){
    var v=(ta.value||"").trim();
    if(!v){err.style.display="block";ta.focus();return}
    err.style.display="none";
-   var r=markByWords(v,ans);
+   var r=judgeAnswer(v,ans,"open");
    lkAnswer(tag,v);lkMark(tag,r.ok?'y':'n');lkRes(tag,r);
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
@@ -886,8 +921,8 @@ function rewriteQ(host,it,tag){
  function judge(v){
   var nv=norm(v);
   var exact=it.acc.some(function(a){return norm(a)===nv})||!!(it.re&&new RegExp(it.re,"i").test(v.trim().replace(/\s+/g," ")));
-  if(exact)return {hit:[],need:0,total:0,ok:true,exact:true};
-  return markByWords(v,it.ans);
+  if(exact)return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0};
+  return judgeAnswer(v,it.ans,"rewrite");
  }
  function applyMark(r){
   if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
@@ -941,14 +976,10 @@ function formQ(host,it,tag){
  var fb=document.createElement("div");fb.className="fb";wrap.appendChild(fb);
  var row=lkRow(wrap),show=lkBtn("شوف الإجابة");
  function judge(v){
-  var best=null;
+  var nv=norm(v);
   var list=[it.ans].concat(it.acc||[]);
-  list.forEach(function(a){
-   if(a===undefined||a===null||a==="")return;
-   var r=markByWords(v,a);
-   if(!best||r.hit.length>best.hit.length)best=r;
-  });
-  return best||markByWords(v,it.ans);
+  for(var q=0;q<list.length;q++){if(list[q]&&norm(list[q])===nv)return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0}}
+  return judgeAnswer(v,it.ans,"form");
  }
  function applyMark(r){
   if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
@@ -1035,7 +1066,7 @@ function dialogQ(host,dg,tag){
   return Array.prototype.map.call(ins,function(inp,i){
    var model=dg.ans[i];
    if(!model)return null;
-   return markByWords(inp.value||"",model);
+   return judgeAnswer(inp.value||"",model,"dialog");
   });
  }
  if(saved){

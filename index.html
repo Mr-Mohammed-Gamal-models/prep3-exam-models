@@ -749,6 +749,7 @@ var BAD=["Not yet! ★","Oh no! ● Try again!","Noooo! ◆","Oops! ▲"];
 function toast(g){var t=$("toast");t.className="";void t.offsetWidth;t.textContent=(g?GOOD:BAD)[Math.floor(Math.random()*(g?GOOD:BAD).length)];t.className=(g?"good":"bad")+" show";
  var em=g?["★","★","","","◆","★"]:["●","◆","★","▲","◆"];
  for(var i=0;i<(g?16:6);i++){(function(){var p=document.createElement("div");p.className="particle";p.textContent=em[Math.floor(Math.random()*em.length)];p.style.left=Math.random()*90+"vw";p.style.top="100vh";p.style.transition="all "+(1+Math.random())+"s ease-out";document.body.appendChild(p);setTimeout(function(){p.style.top=(10+Math.random()*50)+"vh";p.style.opacity="0"},30);setTimeout(function(){p.remove()},2300)})()}}
+function markToast(ok){if(ok)toast(true)}
 function updateScore(){var el=$("live");if(el)el.textContent="★ "+SC+" / "+TOT;p3progress()}
 function why(x){return x?'<div class="why" dir="rtl"><b style="color:#7c3aed">\u0644\u064a\u0647\u061f </b>'+esc(x)+'</div>':''}
 function mcq(host,it,tag){
@@ -761,7 +762,7 @@ function mcq(host,it,tag){
    bs.forEach(function(x){x.disabled=true});var ok=(j===it.a);
    if(ok){SC+=1;b.classList.add("right");d.classList.add("ok-card");fb.innerHTML='<span class="good">Correct! </span>'+why(it.x)}
    else{b.classList.add("wrongc");bs[it.a].classList.add("right");d.classList.add("no-card","shake");fb.innerHTML='<span class="bad">The answer is '+ "abcd"[it.a] +") "+esc(it.o[it.a])+'</span>'+why(it.x);WRONG.push(tag+" \u2192 "+it.o[it.a])}
-   toast(ok);updateScore()};
+   markToast(ok);updateScore()};
   bs.push(b);o.appendChild(b)});
  host.appendChild(d);
 }
@@ -957,7 +958,7 @@ function rewriteQ(host,it,tag){
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
    applyMark(r);
-   toast(r.ok);
+   markToast(r.ok);
   };
  }
  host.appendChild(d);
@@ -1014,7 +1015,7 @@ function formQ(host,it,tag){
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
    applyMark(r);
-   toast(r.ok);
+   markToast(r.ok);
   };
  }
  host.appendChild(d);
@@ -1090,7 +1091,7 @@ function dialogQ(host,dg,tag){
    if(row2.parentNode)row2.parentNode.removeChild(row2);
    lockUI();
    applyMarks(results);
-   toast(results.filter(function(r){return r&&r.ok}).length===mx);
+   markToast(results.filter(function(r){return r&&r.ok}).length===mx);
   };
  }
 }

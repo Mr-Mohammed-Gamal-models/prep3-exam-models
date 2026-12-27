@@ -667,6 +667,10 @@ a.wa{background:#12B981!important;border:0!important;border-radius:999px!importa
 .vwords{font-weight:600;font-size:17px;opacity:.9;direction:ltr;text-align:left;margin-top:4px}
 .dverdict .verdict{font-size:17px;padding:6px 10px;margin-top:6px}
 .enr{direction:ltr;unicode-bidi:isolate}
+.p3dotted{display:inline-block;min-width:110px;height:1.05em;border-bottom:2.5px dotted #7c3aed;vertical-align:-0.12em;margin:0 2px}
+.selfrow{margin-top:10px;padding:10px 12px;border:3px dashed #7c3aed;border-radius:14px;background:#faf7ff}
+.selfnote{font-size:22px;line-height:1.5;color:#3b2a6b;margin-bottom:8px}
+.selfrow .btn.selfbtn{font-size:24px;padding:12px 18px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700&display=swap" rel="stylesheet"></head><body>
 <div class="wrap">
 <header class="hero vF" id="p3hero">
@@ -787,6 +791,7 @@ function lkAnswer(tag,v){var r=LKM[tag]||{};LKM[tag]={v:v,shown:!!r.shown,mark:(
 function lkMark(tag,m){var r=LKM[tag]||{};r.mark=m;LKM[tag]=r;lkSave()}
 function lkShow(tag){var r=LKM[tag]||{};r.shown=true;LKM[tag]=r;lkSave()}
 function lkRes(tag,res){var r=LKM[tag]||{};r.res=res;LKM[tag]=r;lkSave()}
+function lkSelf(tag){var r=LKM[tag]||{};r.self=1;LKM[tag]=r;lkSave()}
 function lkBox(host){
  var w=document.createElement('div');w.className='ansbox';
  var l=document.createElement('div');l.className='anslabel';l.textContent='اكتب إجابتك هنا:';
@@ -982,6 +987,26 @@ function openQ(host,q,ans,tag,marks,x){
  function applyMark(r){
   if(r.ok){SC+=marks;d.classList.add("ok-card")}else{WRONG.push(tag+" \u2192 "+ans);d.classList.add("no-card")}
   vd.innerHTML=verdictHTML(r);updateScore();
+  if(!r.ok)addSelfBtn();
+ }
+ var SELFHTML='<div class="verdict ok"><b>\u2713 \u0645\u062d\u0633\u0648\u0628\u0629 \u0635\u062d \u0628\u062a\u0642\u064a\u064a\u0645\u0643</b> \u0625\u0646\u062a \u0627\u0644\u0644\u064a \u0642\u0627\u0631\u0646\u062a \u0625\u062c\u0627\u0628\u062a\u0643 \u0628\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629 \u0648\u0627\u0639\u062a\u0628\u0631\u062a\u0647\u0627 \u0635\u062d.</div>';
+ function selfAward(){
+  if(d.getAttribute("data-self")==="1")return;
+  d.setAttribute("data-self","1");
+  var wi=WRONG.indexOf(tag+" \u2192 "+ans); if(wi>-1)WRONG.splice(wi,1);
+  SC+=marks; d.classList.remove("no-card"); d.classList.add("ok-card");
+  vd.innerHTML=SELFHTML; updateScore(); lkSelf(tag);
+  var hr=wrap.querySelector(".selfrow"); if(hr&&hr.parentNode)hr.parentNode.removeChild(hr);
+  reveal(); markToast(true);
+ }
+ function addSelfBtn(){
+  if(wrap.querySelector(".selfrow"))return;
+  var holder=document.createElement("div");holder.className="selfrow";
+  var note=document.createElement("div");note.className="selfnote";
+  note.textContent="\u0642\u0627\u0631\u0646 \u0625\u062c\u0627\u0628\u062a\u0643 \u0628\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629 \u0641\u0648\u0642. \u0644\u0648 \u0634\u0627\u064a\u0641\u0647\u0627 \u0635\u062d \u0627\u0636\u063a\u0637 \u0627\u0644\u0632\u0631\u0627\u0631 \u0648\u0647\u062a\u062a\u062d\u0633\u0628\u0644\u0643.";
+  var b=lkBtn("\u0625\u062c\u0627\u0628\u062a\u064a \u0635\u062d \u2014 \u0627\u062d\u0633\u0628\u0647\u0627\u0644\u064a","selfbtn");
+  b.onclick=selfAward;
+  holder.appendChild(note);holder.appendChild(b);wrap.appendChild(holder);
  }
  function reveal(){
   fb.style.display="block";
@@ -997,8 +1022,13 @@ function openQ(host,q,ans,tag,marks,x){
  if(saved){
   ta.value=saved.v||"";
   lockUI();
-  if(saved.res)applyMark(saved.res);
-  if(saved.shown)reveal();
+  if(saved.self){
+   d.setAttribute("data-self","1");
+   SC+=marks; d.classList.add("ok-card"); vd.innerHTML=SELFHTML; updateScore(); reveal();
+  } else {
+   if(saved.res)applyMark(saved.res);
+   if(saved.shown)reveal();
+  }
  }else{
   var c=lkBtn("تأكيد الإجابة");
   row.appendChild(c);row.appendChild(lkHint("اكتب إجابتك الأول، وبعد ما تأكدها مش هتقدر تعدلها."));

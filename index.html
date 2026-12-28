@@ -1098,7 +1098,7 @@ function rewriteQ(host,it,tag){
  var self=selfMarkControl(d,wrap,tag,tag+" \u2192 "+it.ans,1,vd,function(){inp.classList.remove('no');inp.classList.add('ok')},reveal);
  function applyMark(r){
   if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
-  vd.innerHTML=verdictHTML(r);updateScore();if(!r.ok)self.offer();
+  vd.innerHTML=verdictHTML(r);updateScore();
  }
  function reveal(){
   fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x);

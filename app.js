@@ -470,4 +470,63 @@ function afterBuild(n){
    if(ex&&ex.style.display!=='none'&&mt&&mt.dataset&&mt.dataset.n){afterBuild(parseInt(mt.dataset.n,10))}
   },50);
  });
+function clearInlineAlternativeNotes(){
+ try{
+  MODELS.forEach(function(m){
+   if(!m.q6 || !m.q6.x)return;
+   m.q6.x.forEach(function(x,i){
+    if(typeof x!=='string')return;
+    var at=x.indexOf(' الإجابات المقبولة:');
+    if(at>=0)m.q6.x[i]=x.slice(0,at);
+   });
+  });
+ }catch(e){}
+}
+clearInlineAlternativeNotes();
+function patchDialogue(n){
+ try{
+  var m=model(n),box=document.querySelector('#q6');
+  if(!m || !m.q6 || !box)return;
+  function addAlternatives(fb){
+   var answerBlocks=fb.querySelectorAll('.model');
+   m.q6.ans.forEach(function(raw,i){
+    var options=dialogueCandidates(raw),answerBlock=answerBlocks[i];
+    if(options.length<2 || !answerBlock)return;
+    var reason=answerBlock.nextElementSibling;
+    if(!reason || !reason.classList || !reason.classList.contains('why')){
+     reason=document.createElement('div');reason.className='why';reason.setAttribute('dir','rtl');
+     answerBlock.parentNode.insertBefore(reason,answerBlock.nextSibling);
+    }
+    if(reason.querySelector('.dialog-alt-list'))return;
+    var note=document.createElement('div');note.className='dialog-alt-list';note.setAttribute('dir','rtl');
+    var label=document.createElement('b');label.style.color='#7c3aed';label.textContent='الإجابات المقبولة:';note.appendChild(label);
+    options.forEach(function(option){
+     var row=document.createElement('div');row.setAttribute('dir','ltr');row.style.direction='ltr';row.style.textAlign='left';row.style.marginTop='4px';row.textContent=option;note.appendChild(row);
+    });
+    reason.appendChild(note);
+   });
+  }
+  function patchShow(){
+   var show=Array.prototype.find.call(box.querySelectorAll('button'),function(b){return (b.textContent||'').trim()==='شوف الإجابة'});
+   if(!show || typeof show.onclick!=='function' || show.dataset.dialogAltNotesPatched==='1')return;
+   var oldShow=show.onclick;show.dataset.dialogAltNotesPatched='1';
+   show.onclick=function(){var result=oldShow.apply(this,arguments),fb=box.querySelector('.fb');if(fb)addAlternatives(fb);return result};
+  }
+  var confirm=Array.prototype.find.call(box.querySelectorAll('button'),function(b){return (b.textContent||'').trim()==='تأكيد الإجابة'});
+  if(confirm && confirm.dataset.dialogAlternativesPatched!=='1' && typeof confirm.onclick==='function'){
+   var oldConfirm=confirm.onclick;confirm.dataset.dialogAlternativesPatched='1';
+   confirm.onclick=function(){
+    var before=m.q6.ans.slice(),inputs=box.querySelectorAll('input');
+    inputs.forEach(function(input,i){
+     if(!before[i] || String(before[i]).indexOf(' / ')<0)return;
+     var candidate=dialogueCandidates(before[i]).find(function(option){return dialogueComparable(input.value)===dialogueComparable(option)});
+     if(candidate)m.q6.ans[i]=candidate;
+    });
+    try{var result=oldConfirm.apply(this,arguments);patchShow();return result}finally{m.q6.ans=before}
+   };
+  }
+  patchShow();
+ }catch(e){}
+}
+
 })();

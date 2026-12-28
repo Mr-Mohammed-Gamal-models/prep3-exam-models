@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FC5S812PK8"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FC5S812PK8');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F4FF">
+<title>من سيربح المليون؟ — إنجليزي تالتة إعدادي | Mr. Mohammed Gamal</title>
+<meta name="description" content="لعبة من سيربح المليون لإنجليزي الصف الثالث الإعدادي — الترم الأول: ١٥ سؤال من نماذج الموقع، ٦٠ ثانية للسؤال، ٣ وسائل مساعدة، وشرح عربي بعد كل إجابة. Mr. Mohammed Gamal">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --purple:#6C4CF1; --purple-d:#5B3FD8; --purple-dd:#4630B0; --purple-l:#F3EEFF;
+  --line:#E4DBFF; --line2:#DCD2FF;
+  --ink:#241C4A; --muted:#6B6484; --muted2:#8E88A8;
+  --gold:#C9A227; --gold-d:#A8862A; --gold-l:#FFF3D6; --cream:#FFFDF6; --creamline:#EFE6D2;
+  --green:#12B981; --green-d:#0C8F63; --green-l:#E9FBF2; --green-line:#9BE3C4;
+  --red:#F0554E; --red-d:#B4261F; --red-l:#FEECEC; --red-line:#F7B6B3;
+}
+html,body{margin:0;padding:0}
+body{min-height:100dvh;background:#F7F4FF;color:var(--ink);
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:17px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 30px}
+.screen{display:none}
+.screen.on{display:block}
+#start.on,#end.on{display:flex;align-items:center;justify-content:center;min-height:calc(100dvh - 210px);padding-bottom:6px}
+#start.on>.hero,#end.on>.endcard{width:100%}
+
+/* ---------- top bar + banner ---------- */
+.toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.back{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid var(--line);
+  color:var(--purple-d);text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px}
+.back:active{background:var(--purple-l)}
+.banner{display:flex;align-items:center;gap:10px;direction:ltr;background:var(--cream);border:1px solid var(--creamline);
+  border-top:3px solid var(--gold);border-radius:16px;padding:12px 16px;box-shadow:0 4px 14px rgba(90,70,20,.08)}
+.banner .btext{min-width:0}
+.banner .beyebrow{font-family:'Inter',system-ui,sans-serif;font-size:9px;font-weight:700;letter-spacing:2.6px;color:#A08A4E}
+.banner .bname{font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,5.4vw,22px);font-weight:700;font-style:italic;
+  line-height:1.15;letter-spacing:-.2px;color:#20180C;margin:4px 0 1px;text-align:left}
+.banner .bsub{font-family:'Inter',system-ui,sans-serif;font-size:10px;font-weight:700;letter-spacing:2.4px;color:#7A6A45;text-transform:uppercase}
+.banner .bcount{flex:0 0 auto;text-align:center;border-left:1px solid #EADFC6;padding-left:10px}
+.banner .bcount b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:clamp(17px,5vw,21px);font-weight:700;color:#1F1A0E;line-height:1.15;white-space:nowrap}
+.banner .bcount span{font-family:'Inter',system-ui,sans-serif;font-size:8px;font-weight:700;letter-spacing:1.4px;color:#A08A4E;text-transform:uppercase}
+
+/* ---------- start ---------- */
+.hero{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px 18px 22px;text-align:center;
+  box-shadow:0 6px 20px rgba(108,76,241,.08)}
+.hero .crown{font-size:40px;line-height:1}
+.hero h1{margin:8px 0 4px;font-size:27px;line-height:1.3;color:#2A1B5E;font-weight:700}
+.hero .rule{width:64px;height:3px;background:var(--gold);border-radius:99px;margin:10px auto 12px}
+.hero .sub{margin:0;font-size:13px;color:var(--purple-d);font-weight:700}
+.hero .lead{margin:12px 2px 0;font-size:14px;line-height:1.9;color:#4A4268}
+.hero .lead b{color:#2A1B5E}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:15px}
+.fact{background:var(--purple-l);border:1.5px solid var(--line);border-radius:13px;padding:10px 4px;text-align:center}
+.fact b{display:block;font-size:16px;color:var(--purple-d);font-weight:700}
+.fact span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.bigbtn{width:100%;margin-top:16px;border:0;border-radius:15px;padding:16px 12px;font-family:inherit;font-size:18px;font-weight:700;
+  color:#fff;background:linear-gradient(180deg,#7C5CF6,#5B3FD8);cursor:pointer;box-shadow:0 4px 0 var(--purple-dd)}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dd)}
+.tiny{margin:12px 2px 0;font-size:11.5px;color:var(--muted2);line-height:1.7}
+
+/* ---------- hud ---------- */
+.hud{display:flex;align-items:stretch;gap:7px;margin:12px 0 9px}
+.hud .cell{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:7px 6px;text-align:center}
+.hud .cell span{display:block;font-size:10px;color:var(--muted2);font-weight:700;letter-spacing:.3px}
+.hud .cell b{font-size:15px;color:#2A1B5E;font-weight:700}
+.hud .cell b i{font-style:normal;font-size:11px;color:var(--muted2);font-weight:600}
+#ladderBtn{flex:0 0 auto;background:var(--gold-l);border:1.5px solid #EBD79A;color:var(--gold-d);font-family:inherit;
+  font-weight:700;font-size:12px;padding:0 12px;border-radius:13px;cursor:pointer}
+#ladderBtn:active{transform:translateY(2px)}
+.timerwrap{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.timerbar{flex:1;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.timerbar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#7C5CF6,#6C4CF1);transition:width .2s linear}
+.timerbar.low i{background:linear-gradient(90deg,#F0554E,#F58C88)}
+#tsec{font-size:12.5px;color:var(--purple-d);min-width:36px;text-align:center;font-weight:700;
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 0;font-variant-numeric:tabular-nums}
+#tsec.low{color:var(--red-d);border-color:var(--red-line);background:var(--red-l)}
+
+/* ---------- question ---------- */
+.qcard{position:relative;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 16px 16px;
+  box-shadow:0 4px 16px rgba(108,76,241,.07)}
+.qcard .tag{position:absolute;top:-11px;right:16px;background:var(--gold-l);border:1.5px solid #EBD79A;color:var(--gold-d);
+  font-size:11px;font-weight:700;padding:3px 11px;border-radius:999px}
+.qtext{direction:ltr;text-align:left;font-size:17.5px;line-height:1.62;color:#1E1740;font-weight:600;word-break:break-word}
+.opts{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:11px 13px;border-radius:15px;
+  border:2px solid var(--line2);background:#fff;color:#1E1740;font-family:inherit;font-size:16px;font-weight:600;
+  text-align:left;direction:ltr;cursor:pointer;box-shadow:0 2px 0 rgba(108,76,241,.08)}
+.opt:active{transform:translateY(2px);box-shadow:none}
+.opt .ltr{flex:0 0 auto;width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--purple-l);border:1.5px solid var(--line2);color:var(--purple-d);font-size:15px;font-weight:700;direction:rtl}
+.opt .tx{flex:1;line-height:1.35;word-break:break-word}
+.opt.correct{background:var(--green-l);border-color:var(--green-line);color:#0A4B33}
+.opt.correct .ltr{background:#fff;border-color:var(--green-line);color:var(--green-d)}
+.opt.wrong{background:var(--red-l);border-color:var(--red-line);color:#7A1712}
+.opt.wrong .ltr{background:#fff;border-color:var(--red-line);color:var(--red-d)}
+.opt.gone{opacity:.3;pointer-events:none}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.55}
+
+/* ---------- lifelines ---------- */
+.lifelines{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:11px}
+.life{border:1.5px solid var(--line2);border-radius:14px;padding:10px 4px;background:#fff;color:var(--purple-d);
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3}
+.life small{display:block;font-size:9.5px;color:var(--muted2);font-weight:600;margin-top:2px}
+.life:active{transform:translateY(2px)}
+.life.used{opacity:.45;background:#F4F2FA;border-color:#E7E3F3;color:var(--muted2);pointer-events:none}
+
+/* ---------- panels ---------- */
+.panel{margin-top:10px;border:1.5px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--purple-l)}
+.panel h4{margin:0 0 8px;font-size:12px;color:var(--purple-d);font-weight:700;letter-spacing:.2px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;font-weight:700;color:#2A1B5E}
+.bar .bl{width:18px;color:var(--purple-d)}
+.bar .bt{flex:1;height:11px;border-radius:999px;background:#E4DBFF;overflow:hidden;direction:ltr}
+.bar .bt i{display:block;height:100%;background:linear-gradient(90deg,#7C5CF6,#9C86FF);border-radius:999px}
+.bar .bp{width:38px;text-align:left;color:#2A1B5E;font-variant-numeric:tabular-nums}
+.friendmsg{font-size:13.5px;line-height:1.85;color:#3A3160}
+.friendmsg b{color:var(--purple-d)}
+
+/* ---------- verdict ---------- */
+.verdict{margin-top:11px;border-radius:16px;padding:13px 14px;display:none;border:2px solid transparent}
+.verdict.on{display:block}
+.verdict .vh{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;margin-bottom:6px}
+.verdict .why{font-size:13.5px;line-height:1.95;margin:0;color:#3A3160}
+.verdict .why b{color:#2A1B5E}
+.verdict.ok{background:var(--green-l);border-color:var(--green-line)}
+.verdict.ok .vh{color:var(--green-d)}
+.verdict.no{background:var(--red-l);border-color:var(--red-line)}
+.verdict.no .vh{color:var(--red-d)}
+.verdict .next{width:100%;margin-top:12px;border:0;border-radius:13px;padding:14px;font-family:inherit;font-size:15.5px;font-weight:700;
+  color:#fff;background:linear-gradient(180deg,#7C5CF6,#5B3FD8);box-shadow:0 4px 0 var(--purple-dd);cursor:pointer}
+.verdict .next:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dd)}
+
+/* ---------- end ---------- */
+.endcard{background:#fff;border:1px solid var(--creamline);border-top:3px solid var(--gold);border-radius:22px;
+  padding:26px 18px 22px;text-align:center;box-shadow:0 6px 20px rgba(90,70,20,.1)}
+.endcard .emo{font-size:44px;line-height:1}
+.endcard h2{margin:9px 0 0;font-size:21px;color:#2A1B5E;font-weight:700}
+.endcard .prizeBig{margin:12px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:40px;font-weight:700;line-height:1;color:var(--gold-d)}
+.endcard .cur{font-size:12.5px;color:#A08A4E;margin-top:5px;font-weight:700;letter-spacing:1px}
+.endcard .stat{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.endcard .stat div{background:var(--purple-l);border:1.5px solid var(--line);border-radius:13px;padding:10px}
+.endcard .stat b{display:block;font-size:17px;color:#2A1B5E;font-weight:700}
+.endcard .stat span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.endcard .msg{margin:15px 2px 0;font-size:13.5px;line-height:1.9;color:#4A4268}
+.endcard .btns{margin-top:17px;display:grid;gap:9px}
+.ghost{display:block;width:100%;border:1.5px solid var(--line2);border-radius:15px;padding:14px;font-family:inherit;
+  font-size:15px;font-weight:700;color:var(--purple-d);background:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.ghost:active{background:var(--purple-l)}
+
+/* ---------- ladder sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(36,28,74,.45)}
+.sheet .in{position:absolute;left:0;right:0;bottom:0;max-height:84dvh;overflow:auto;padding:14px 14px 24px;
+  background:#fff;border-top:3px solid var(--gold);border-radius:22px 22px 0 0;box-shadow:0 -12px 30px rgba(36,28,74,.22)}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet .hd b{font-size:15px;color:#2A1B5E;font-weight:700}
+.sheet .hd button{border:1.5px solid var(--line2);background:#fff;color:var(--purple-d);border-radius:999px;
+  padding:6px 14px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.rung{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:11px;margin:3px 0;font-size:13px;color:var(--muted)}
+.rung .n{width:24px;font-size:11.5px;color:var(--muted2)}
+.rung .p{flex:1;color:#2A1B5E;font-variant-numeric:tabular-nums;font-weight:700;text-align:right;padding-right:6px}
+.rung .sh{font-size:11px;color:var(--gold-d);font-weight:700}
+.rung.now{background:linear-gradient(90deg,#7C5CF6,#5B3FD8);color:#fff;box-shadow:0 3px 10px rgba(108,76,241,.35)}
+.rung.now .n{color:rgba(255,255,255,.8)}
+.rung.now .p{color:#fff}
+.rung.past{opacity:.75}
+.rung.past .p{color:var(--green-d)}
+.rung.safe{background:var(--gold-l);border:1.5px dashed #E0C46A}
+.rung.safe.now{background:linear-gradient(90deg,#7C5CF6,#5B3FD8);border:1.5px solid var(--purple-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toprow">
+    <a class="back" href="index.html">← النماذج</a>
+  </div>
+
+  <header class="banner">
+    <div class="btext">
+      <div class="beyebrow">PREP 3 &middot; ENGLISH</div>
+      <h1 class="bname">Mr. Mohammed Gamal</h1>
+      <div class="bsub">Millionaire Game</div>
+    </div>
+    <div class="bcount"><b>1M</b><span>top prize</span></div>
+  </header>
+
+  <!-- ================= START ================= -->
+  <section id="start" class="screen on">
+    <div class="hero">
+      <div class="crown">🏆</div>
+      <h1>من سيربح المليون؟</h1>
+      <div class="rule"></div>
+      <p class="sub">إنجليزي — تالتة إعدادي — الترم الأول</p>
+      <p class="lead">١٥ سؤال، كل سؤال معاك فيه <b>٦٠ ثانية</b>. عندك <b>٣ وسائل مساعدة</b>، ومستويين أمان: <b>١٠٠٠</b> و<b>٣٢٠٠٠</b> جنيه.</p>
+      <div class="facts">
+        <div class="fact"><b>١٥</b><span>سؤال</span></div>
+        <div class="fact"><b>٦٠ث</b><span>للسؤال</span></div>
+        <div class="fact"><b>٣</b><span>مساعدة</span></div>
+      </div>
+      <button class="bigbtn" id="go">ابدأ اللعب</button>
+      <p class="tiny">الأسئلة والإجابات من نماذج الموقع المعتمدة، وبعد كل إجابة هتلاقي الشرح. والأسئلة بتتغير كل لعبة.</p>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="game" class="screen">
+    <div class="hud">
+      <div class="cell"><span>السؤال</span><b id="qnum">1</b> <b><i>/ 15</i></b></div>
+      <div class="cell"><span>الجائزة الحالية</span><b id="prizeNow">100</b></div>
+      <button id="ladderBtn">السلّم</button>
+    </div>
+    <div class="timerwrap">
+      <div class="timerbar" id="tbar"><i id="tfill"></i></div>
+      <span id="tsec">60</span>
+    </div>
+    <div class="qcard">
+      <div class="tag" id="qtier">سؤال ١</div>
+      <div class="qtext" id="qtext"></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="lifelines">
+      <button class="life" id="lf50">50:50<small>نشيل إجابتين غلط</small></button>
+      <button class="life" id="lfAud">اسأل الجمهور<small>نسبة كل إجابة</small></button>
+      <button class="life" id="lfFr">اتصل بصديق<small>رأي صاحبك</small></button>
+    </div>
+    <div id="audPanel" class="panel" style="display:none"></div>
+    <div id="frPanel" class="panel" style="display:none"></div>
+    <div id="verdict" class="verdict"></div>
+  </section>
+
+  <!-- ================= END ================= -->
+  <section id="end" class="screen">
+    <div class="endcard">
+      <div class="emo" id="endEmo">🏁</div>
+      <h2 id="endTitle"></h2>
+      <div class="prizeBig" id="endPrize">0</div>
+      <div class="cur">جنيه</div>
+      <div class="stat">
+        <div><b id="endCorrect">0</b><span>إجابات صح</span></div>
+        <div><b id="endReach">0</b><span>أعلى جائزة وصلت لها</span></div>
+      </div>
+      <p class="msg" id="endMsg"></p>
+      <div class="btns">
+        <button class="bigbtn" id="again" style="margin-top:0">العب تاني</button>
+        <a class="ghost" href="index.html">رجوع للنماذج</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="bd" id="sheetBd"></div>
+  <div class="in">
+    <div class="hd"><b>سلّم الجوائز</b><button id="sheetClose">اقفل</button></div>
+    <div id="ladderList"></div>
+  </div>
+</div>
+
+<script>
+var BANK = [{"q": "Reading books is .......... because it helps you gain knowledge and understand different cultures.", "o": ["dangerous", "boring", "useful", "brave"], "a": 2, "x": "كلمة useful (مفيد) هي الوحيدة اللي تناسب السبب اللي في الجملة: إن القراءة بتفيدك في المعرفة وفهم الثقافات. dangerous خطير، boring ممل، brave شجاع — كلها مش معنى الإفادة."}, {"q": "A .......... is a series of steps or actions taken to achieve something.", "o": ["process", "message", "gesture", "conflict"], "a": 0, "x": "process = عملية أو سلسلة خطوات للوصول لحاجة. message رسالة، gesture إيماءة، conflict صراع — ولا واحدة معناها خطوات."}, {"q": "To turn the adjective \"careful\" into an adverb, we add the suffix ..........", "o": ["-ly", "-ing", "-ion", "-ness"], "a": 0, "x": "لتحويل الصفة careful لظرف بنضيف -ly فيبقى carefully. اللواحق -ing و -ion و -ness مش بتعمل ظرف."}, {"q": "The synonym of \"kind\" is ..........", "o": ["cruel", "unkind", "bad", "friendly"], "a": 3, "x": "friendly (ودود) قريبة في المعنى من kind (طيب). cruel قاسي، unkind غير طيب، bad سيئ — دول كلهم أضداد kind."}, {"q": "We add the prefix .......... to give the opposite of \"patient\".", "o": ["in-", "il-", "im-", "un-"], "a": 2, "x": "impatient هي الصح: البادئة im- هي اللي بتتجمع مع patient. in- و il- و un- مش بتتستخدم مع الكلمة دي."}, {"q": "He was very delighted after the match. The antonym of delighted is .......... .", "o": ["happy", "depressed", "glad", "tired"], "a": 1, "x": "delighted معناها مبسوط جدًا، فعكسها depressed (مكتئب). happy و glad مرادفات ليها، و tired معناها تعبان وده مش عكسها."}, {"q": "We add the suffix \" .......... \" to make an adjective from interest.", "o": ["-ed", "-al", "-er", "-ment"], "a": 0, "x": "بنضيف -ed على interest لتصبح صفة: interested. اللواحق -al و -ment و -er مش بتعمل الصفة دي."}, {"q": "She felt .......... when she passed the exam.", "o": ["happy", "curious", "weak", "disappointed"], "a": 0, "x": "بعد «passed the exam» (نجحت في الامتحان) الإحساس الطبيعي happy. disappointed محبط، weak ضعيف، curious فضولي."}, {"q": "Hassan decided to .......... responsibility for his family.", "o": ["make", "do", "take", "write"], "a": 2, "x": "التعبير الثابت هو take responsibility for (يتحمل مسؤولية)، مش make ولا do ولا write."}, {"q": ".......... means bravery to do something new or scary.", "o": ["Ambition", "Courage", "Symbol", "Honesty"], "a": 1, "x": "Courage هي الشجاعة اللي بتخليك تقدم على حاجة جديدة أو مخيفة. ambition طموح، symbol رمز، honesty صدق."}, {"q": "Because of life stress, everyone seems frustrated. The synonym of the word \"frustrated\" is .......... .", "o": ["comfortable", "relaxed", "upset", "cooperative"], "a": 2, "x": "frustrated معناها محبط أو متضايق، يعني upset. comfortable و relaxed و cooperative كلها معاني إيجابية أو مختلفة."}, {"q": "We add the prefix \" .......... \" to give the opposite of \"abled\".", "o": ["im-", "in-", "ir-", "dis-"], "a": 3, "x": "الكلمة الصح هي disabled، وبادئتها dis-. البادئات im- و in- و ir- مش بتتجمع مع abled."}, {"q": "Modern .......... improves our daily lives greatly.", "o": ["emotion", "technology", "invitations", "reactions"], "a": 1, "x": "الجملة عن التكنولوجيا الحديثة اللي بتحسّن حياتنا: technology هي اللي تناسب modern."}, {"q": "These beliefs .......... my character and help me know what's right.", "o": ["share", "shape", "chop", "shade"], "a": 1, "x": "shape = يشكّل. الجملة بتقول إن المعتقدات دي بتشكّل شخصيتي، فالمعنى مش share ولا chop ولا shade."}, {"q": "The ability to understand and share someone else's feelings is defined as .......... .", "o": ["safety", "curiosity", "empathy", "imagination"], "a": 2, "x": "empathy هي القدرة على إنك تفهم وتحس بمشاعر غيرك."}, {"q": "A journalist needs to be .......... to look for new news.", "o": ["kind", "curious", "lazy", "indifferent"], "a": 1, "x": "الصحفي لازم يكون curious (فضولي) عشان يدور على أخبار جديدة. lazy كسول، indifferent غير مهتم — عكس المطلوب."}, {"q": "Many people think robots and .......... intelligence (AI) are the same.", "o": ["agriculture", "global", "natural", "artificial"], "a": 3, "x": "artificial intelligence هي الذكاء الاصطناعي، فالكلمة المطلوبة artificial."}, {"q": "The synonym of \"kind\" is .......... .", "o": ["cruel", "unkind", "great", "friendly"], "a": 3, "x": "friendly (ودود) قريبة في المعنى من kind. cruel و unkind أضداد، و great مش بنفس المعنى."}, {"q": "We add the .......... \"in\" to the word \"appropriate\" to change it to the antonym.", "o": ["prefix", "prep", "adj", "suffix"], "a": 0, "x": "in- بادئة (prefix) بتتحط قبل الكلمة فتقلب معناها، مش لاحقة suffix."}, {"q": ".......... means the problem in a story.", "o": ["Control", "Confidence", "Conflict", "Conversation"], "a": 2, "x": "conflict هو الصراع أو المشكلة الأساسية في القصة."}, {"q": "To solve a problem, we should think of better ..........", "o": ["screens", "solutions", "cars", "problems"], "a": 1, "x": "عشان تحل مشكلة لازم تفكر في حلول أحسن: solutions. screens و cars و problems مش معناهم الحل."}, {"q": "We add the suffix .......... to make the adjective of \"understand\".", "o": ["-ing", "-ed", "-ful", "-ness"], "a": 0, "x": "الصفة اللي جاية من understand هي understanding، وبنعملها بلاحقة -ing. -ed و -ful و -ness مش بيعملوا الصفة دي."}, {"q": "Teachers are always supportive and .......... when students need advice.", "o": ["rude", "careless", "helpful", "selfish"], "a": 2, "x": "المدرسين داعمين وبيساعدوا الطلبة: helpful. rude وقح، careless مهمل، selfish أناني — كلهم عكس الجو."}, {"q": "A good .......... inspires people to work together to achieve a common goal.", "o": ["follower", "leader", "stranger", "tourist"], "a": 1, "x": "القائد (leader) هو اللي بيلهم الناس يشتغلوا مع بعض على هدف مشترك. follower تابع، stranger غريب."}, {"q": "Good food, exercise and sleep are important for healthy .......... of the body.", "o": ["growth", "noise", "mistake", "damage"], "a": 0, "x": "الأكل الصحي والرياضة والنوم مهمين لنمو الجسم: growth."}, {"q": "Too much work makes people feel ...........", "o": ["stressed", "free", "relaxed", "curious"], "a": 0, "x": "الشغل الكتير بيخلي الناس متوترة: stressed. free و relaxed عكس المعنى."}, {"q": "\".......... \" means to build a relationship again after distance.", "o": ["Silence", "Reconnect", "Distraction", "Gesture"], "a": 1, "x": "reconnect يعني تبني العلاقة تاني بعد ما بعدتوا عن بعض."}, {"q": "We add the suffix \".......... \" to get the adverb of \"kind\".", "o": ["-er", "-ing", "-ly", "-ness"], "a": 2, "x": "الظرف اللي جاي من kind هو kindly، وبنعمله بلاحقة -ly."}, {"q": "I .......... a plan to organize my time.", "o": ["did", "looked", "reached", "made"], "a": 3, "x": "التعبير الثابت هو make a plan (يعمل خطة)، مش did ولا looked ولا reached."}, {"q": "\"We need a practical solution to solve the problem.\" The synonym of the word \"practical\" is \".......... \".", "o": ["effective", "bad", "crazy", "sad"], "a": 0, "x": "practical يعني عملي ومفيد، يعني effective. bad و crazy و sad مش معناهم كده."}, {"q": "The storm was very .......... and destroyed many houses.", "o": ["powerful", "small", "weak", "quiet"], "a": 0, "x": "العاصفة اللي دمرت بيوت لازم تكون قوية: powerful. weak و quiet عكس المعنى."}, {"q": "To solve a problem, we should think of better .......... .", "o": ["screens", "solutions", "cars", "food"], "a": 1, "x": "عشان تحل مشكلة فكر في حلول أحسن: solutions."}, {"q": "We add the suffix \".......... \" to the word \"beauty\" to turn it into an adjective.", "o": ["-ion", "-ly", "-ful", "-al"], "a": 2, "x": "الصفة اللي جاية من beauty هي beautiful، وبنعملها بلاحقة -ful."}, {"q": "The opposite of the word \"complex\" is \".......... \".", "o": ["simple", "complicated", "mistake", "real"], "a": 0, "x": "عكس complex (معقد) هو simple (بسيط)."}, {"q": ".......... means guiding people, solving problems and working for common good.", "o": ["Leadership", "Friendship", "Relationship", "Partnership"], "a": 0, "x": "Leadership هي القيادة: توجيه الناس وحل المشاكل والشغل لصالح الجميع."}, {"q": "We add the suffix \".......... \" to make the adjective from \"understand\".", "o": ["-ing", "-ed", "-ful", "-ness"], "a": 0, "x": "الصفة من understand هي understanding، بلاحقة -ing."}, {"q": "He is very .......... He can't lift the heavy weight.", "o": ["weak", "lazy", "smart", "active"], "a": 0, "x": "مش قادر يشيل الوزن التقيل، يعني ضعيف: weak."}, {"q": "The antonym of the word \"interesting\" is \".......... \".", "o": ["enjoyable", "boring", "exciting", "wonderful"], "a": 1, "x": "عكس interesting (ممتع) هو boring (ممل). enjoyable و exciting و wonderful كلهم مرادفات."}, {"q": ".......... means the ability to understand and share someone else's feelings.", "o": ["Creation", "Empathy", "Hesitation", "Evil"], "a": 1, "x": "Empathy هي القدرة على فهم ومشاركة مشاعر الآخرين."}, {"q": "We should show .......... to teachers, parents, and everyone in society.", "o": ["respect", "fear", "noise", "hatred"], "a": 0, "x": "بنقدم الاحترام (respect) للمدرسين والوالدين وكل الناس."}, {"q": "The process of learning about yourself is called self- .......... .", "o": ["identity", "challenge", "discovery", "value"], "a": 2, "x": "self-discovery هي إنك تتعرف على نفسك وتكتشفها، وجاية من discovery (اكتشاف)."}, {"q": "This is a fictional story. The word \"fictional\" is synonymous to the word .......... .", "o": ["imaginary", "true", "real", "comic"], "a": 0, "x": "fictional يعني خيالي، يعني imaginary، عكس true و real."}, {"q": ".......... are the things that make you unable to focus.", "o": ["Limits", "Activities", "Experts", "Distractions"], "a": 3, "x": "distractions هي المشتتات اللي بتمنعك تركز."}, {"q": "The prefix \".......... \" is added to the word \"understanding\" to give its opposite.", "o": ["il-", "un-", "mis-", "dis-"], "a": 2, "x": "misunderstanding: البادئة mis- معناها خطأ، وهي اللي بتتجمع مع understanding."}, {"q": "The word \"boring\" is the opposite of the word \".......... \" .", "o": ["interesting", "difficult", "modern", "complex"], "a": 0, "x": "boring (ممل) عكسها interesting (ممتع)."}, {"q": "To form the antonym of \"balance\" we add the prefix ..........", "o": ["dis-", "ir-", "im-", "in-"], "a": 2, "x": "imbalance هي عكس balance، والبادئة اللي بتتعمل بيها هي im-."}, {"q": "\"Confused\" gives the same meaning as ..........", "o": ["fixed", "mixed", "confident", "puzzled"], "a": 3, "x": "confused يعني محتار أو مشوش، يعني puzzled. confident واثق، عكس المعنى."}, {"q": "A .......... is a strong relation between people.", "o": ["bond", "band", "bend", "bone"], "a": 0, "x": "bond هي الرابطة القوية بين الناس. band فرقة، bend لفة، bone عظمة."}, {"q": "These beliefs .......... my character and show me what's right.", "o": ["shade", "share", "shape", "shop"], "a": 2, "x": "shape = يشكّل. الجملة بتقول إن المعتقدات دي بتشكّل شخصيتي."}, {"q": "This sentence doesn't .......... sense.", "o": ["do", "make", "work", "sit"], "a": 1, "x": "التعبير الثابت هو make sense (منطقي/مفهوم)."}, {"q": "The words \"stressed\" and \"relaxed\" are ..........", "o": ["adverbs", "nouns", "synonyms", "antonyms"], "a": 3, "x": "stressed و relaxed عكس بعض في المعنى، يعني antonyms."}, {"q": "Some robots are very simple, other robots are more advanced. The word \"advanced\" means ..........", "o": ["lazy", "developed", "silly", "ancient"], "a": 1, "x": "advanced يعني متقدم ومتطور، يعني developed. ancient قديم وده عكس المعنى."}, {"q": ".......... means learning more about who you are.", "o": ["Self-discovery", "Curiosity", "Resilience", "Popularity"], "a": 0, "x": "Self-discovery هي إنك تتعلم أكتر عن نفسك وتعرف مين إنت."}, {"q": "Have you ever .......... a misunderstanding with someone?", "o": ["had", "met", "done", "built"], "a": 0, "x": "التعبير الثابت هو have a misunderstanding (يحصل سوء فهم بينك وبين حد)."}, {"q": "To turn the adjective \"critical\" into an adverb we add the suffix ..........", "o": ["-ily", "-ing", "-ly", "-ion"], "a": 2, "x": "الظرف اللي جاي من critical هو critically، وبنعمله بلاحقة -ly."}, {"q": "A robot is a machine that can move and .......... tasks.", "o": ["do", "carry", "make", "read"], "a": 0, "x": "التعبير الثابت هو do tasks (ينفذ مهام)، مش carry ولا make ولا read."}, {"q": "We add the .......... \"in\" to \"appropriate\" to change it to the antonym.", "o": ["adjective", "preposition", "prefix", "suffix"], "a": 2, "x": "in- بادئة (prefix) بتتحط قبل الكلمة فتقلب معناها، مش لاحقة suffix."}, {"q": "Artificial Intelligence is used in many areas to help doctors find .......... quickly.", "o": ["games", "diseases", "clothes", "sports"], "a": 1, "x": "الذكاء الاصطناعي بيساعد الدكاترة يكتشفوا الأمراض بسرعة: diseases."}, {"q": "Students should keep a healthy .......... between studying, exercise, and rest.", "o": ["fear", "problem", "mistake", "balance"], "a": 3, "x": "لازم يبقى فيه توازن بين المذاكرة والرياضة والراحة: balance."}, {"q": "The word \"attractive\" is the synonym of ..........", "o": ["ugly", "beautiful", "dirty", "noisy"], "a": 1, "x": "attractive يعني جذاب أو جميل، يعني beautiful. ugly قبيح وده عكسها."}, {"q": "When he nodded, we knew that he .......... .", "o": ["refused", "agreed", "disagreed", "failed"], "a": 1, "x": "لما وافق بإيماءة رأسه (nodded) يبقى agreed. refused رفض، disagreed اختلف."}, {"q": "The strong connection between people is called .......... .", "o": ["border", "bond", "conflict", "distance"], "a": 1, "x": "bond هي الرابطة القوية بين الناس. border حدود، conflict صراع، distance مسافة."}, {"q": "\"Abnormal\" is the antonym of .......... .", "o": ["unusual", "strange", "odd", "normal"], "a": 3, "x": "abnormal معناها غير طبيعي، فعكسها normal. والباقي (unusual, strange, odd) كلهم مرادفاتها."}, {"q": "We add the prefix \"..........\" to give the opposite of \"patient.\"", "o": ["in-", "un-", "im-", "il-"], "a": 2, "x": "impatient هي الصح: البادئة im- هي اللي بتتجمع مع patient."}, {"q": "We should .......... calm when we face danger.", "o": ["find", "stay", "give", "take"], "a": 1, "x": "التعبير الثابت هو stay calm (تفضل هادي)."}, {"q": "Self .......... means learning more about who you are.", "o": ["discovery", "esteem", "confidence", "denial"], "a": 0, "x": "self-discovery معناها إنك تتعلم أكتر عن نفسك وتعرف مين إنت."}, {"q": "The antonym of the word \"interesting\" is .......... .", "o": ["difficult", "boring", "exciting", "wonderful"], "a": 1, "x": "boring (ممل) عكس interesting. exciting و wonderful مرادفات، difficult مختلف."}, {"q": "There are attractive buildings and lots of gardens. The word \"attractive\" means .......... .", "o": ["ugly", "beautiful", "dirty", "easy"], "a": 1, "x": "attractive يعني جذاب أو جميل، يعني beautiful. ugly قبيح."}, {"q": "We add the prefix .......... to give the opposite of the word \"kind\".", "o": ["un", "in", "ir", "dis"], "a": 0, "x": "unkind هي عكس kind، والبادئة اللي بتتجمع معاها هي un-."}, {"q": "Artificial Intelligence allows the robot to .......... decisions.", "o": ["do", "make", "read", "put"], "a": 1, "x": "التعبير الثابت هو make decisions (يتخذ قرارات)، مش do."}, {"q": ".......... means the ability to understand and share someone else's feeling.", "o": ["Creation", "Empathy", "Hesitation", "Evil"], "a": 1, "x": "Empathy هي القدرة على فهم ومشاركة مشاعر غيرك. Creation إبداع، Hesitation تردد، Evil شر."}, {"q": "The Egyptians are .......... of their glorious past.", "o": ["natural", "fertile", "eco-friendly", "proud"], "a": 3, "x": "التعبير الثابت هو proud of (فخور بماضيه المجيد). natural طبيعي، fertile خصيب، eco-friendly صديق للبيئة — مفيش واحدة منهم بتتجمع مع of بالمعنى ده."}, {"q": "Creative and imaginative are .......... .", "o": ["synonyms", "antonyms", "nouns", "verbs"], "a": 0, "x": "creative (مبدع) و imaginative (واسع الخيال) قريبين في المعنى، يعني synonyms. antonyms معناها أضداد."}, {"q": "We add the prefix \"..........\" to give the opposite of \"patient\".", "o": ["il-", "im-", "in-", "un-"], "a": 1, "x": "impatient هي عكس patient، والبادئة اللي بتتجمع مع patient هي im-. البادئات il- و in- و un- مش بتتستخدم معاها."}, {"q": "To .......... is to invent or think of an idea or plan.", "o": ["balance", "blame", "quit", "come up with"], "a": 3, "x": "come up with = يخترع أو يطلع بفكرة أو خطة. balance يوازن، blame يلوم، quit يسيب."}, {"q": "The synonym of \"kind\" is \"..........\".", "o": ["cruel", "bad", "friendly", "unkind"], "a": 2, "x": "friendly (ودود) قريبة في المعنى من kind (طيب). cruel و unkind و bad كلهم أضداد."}, {"q": "Radwan decided to .......... responsibility for his family.", "o": ["take", "make", "do", "write"], "a": 0, "x": "التعبير الثابت هو take responsibility for (يتحمل المسؤولية)، مش make ولا do ولا write."}, {"q": "Green .......... give us fresh air and make the environment more beautiful.", "o": ["planets", "planes", "plans", "plants"], "a": 3, "x": "plants هي النباتات اللي بتدينا هواء نضيف وتخلي البيئة أحلى. planets كواكب، planes طيارات، plans خطط."}, {"q": "Egypt is working .......... many smart projects.", "o": ["in", "on", "at", "of"], "a": 1, "x": "التعبير الثابت هو work on something (يشتغل على مشروع). الجملة عن مشروعات ذكية شغالة في مصر، فالصح on. in و at و of مش بيتقالوا مع work بالمعنى ده."}, {"q": "Advanced robots improve our work. The word \"advanced\" here means ..........", "o": ["bad", "cheap", "silly", "developed"], "a": 3, "x": "advanced = متقدم أو متطور، يعني developed. bad سيئ، cheap رخيص، silly أحمق — ولا واحدة معناها التطور، والجملة أصلاً بتقول إن الروبوتات دي بتحسّن الشغل."}, {"q": "The words \"focused\" and \"distracted\" are ..........", "o": ["antonyms", "nouns", "synonyms", "adverbs"], "a": 0, "x": "focused معناها مركّز، و distracted معناها مشتّت — المعنيين متضادين، فالكلمتين antonyms (أضداد). مش synonyms لأن المعنى مش واحد، ومش nouns ولا adverbs لأنهم صفات."}, {"q": "To .......... is to find a solution to a problem or a difficult situation.", "o": ["hide", "resolve", "forget", "sell"], "a": 1, "x": "resolve = يحل مشكلة أو يلاقي حل لموقف صعب، وده بالظبط اللي في التعريف. hide يخبي، forget ينسى، sell يبيع — كلهم مش معنى الحل."}, {"q": "To form the adjective from the word \"respect\" we add the suffix ..........", "o": ["-ly", "-ment", "-al", "-ful"], "a": 3, "x": "الصفة من respect هي respectful بزيادة -ful. و -ly بتتضاف للصفة عشان تعمل ظرف (respectful ← respectfully) مش العكس، و -ment و -al مش بيتستخدموا مع respect."}];
+var RUNGS = [100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+var SAFE = [4,9];
+var LETTERS = ['أ','ب','ج','د'];
+var PER_Q = 60;
+var st = {i:0, locked:false, left:PER_Q, deadline:0, tid:null, cur:null, correct:0, f50:true, fAud:true, fFr:true, playing:false};
+
+function $(id){return document.getElementById(id)}
+function money(n){return n.toLocaleString('en-US')}
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[r];a[r]=t}return a}
+function showScreen(id){['start','game','end'].forEach(function(s){$(s).classList.toggle('on',s===id)});window.scrollTo(0,0)}
+
+/* ---------- ladder ---------- */
+function renderLadder(){
+  var box=$('ladderList'),h='';
+  for(var k=14;k>=0;k--){
+    var cls='rung';
+    if(k===st.i&&st.playing)cls+=' now';
+    else if(k<st.i)cls+=' past';
+    if(SAFE.indexOf(k)>-1)cls+=' safe';
+    h+='<div class="'+cls+'"><span class="n">'+arNum(k+1)+'</span><span class="p">'+money(RUNGS[k])+'</span>'+
+       (SAFE.indexOf(k)>-1?'<span class="sh">🛡️ أمان</span>':'')+'</div>';
+  }
+  box.innerHTML=h;
+}
+function openSheet(){renderLadder();$('sheet').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on')}
+
+/* ---------- game flow ---------- */
+function startGame(){
+  st.i=0; st.locked=false; st.correct=0; st.f50=true; st.fAud=true; st.fFr=true; st.playing=true;
+  st.qs=shuffle(BANK).slice(0,15);
+  showScreen('game');
+  loadQuestion();
+}
+function loadQuestion(){
+  var raw=st.qs[st.i];
+  var opts=raw.o.map(function(t,idx){return {t:t,ok:idx===raw.a}});
+  opts=shuffle(opts);
+  st.cur={q:raw.q,x:raw.x,opts:opts};
+  st.locked=false;
+  $('qnum').textContent=arNum(st.i+1);
+  $('qtier').textContent='سؤال '+arNum(st.i+1);
+  $('prizeNow').textContent=money(RUNGS[st.i]);
+  $('qtext').textContent=raw.q;
+  $('verdict').className='verdict';
+  $('verdict').innerHTML='';
+  $('audPanel').style.display='none'; $('audPanel').innerHTML='';
+  $('frPanel').style.display='none'; $('frPanel').innerHTML='';
+  var h='';
+  for(var k=0;k<opts.length;k++){
+    h+='<button class="opt" data-k="'+k+'" type="button"><span class="ltr">'+LETTERS[k]+'</span><span class="tx">'+esc(opts[k].t)+'</span></button>';
+  }
+  $('opts').innerHTML=h;
+  Array.prototype.forEach.call($('opts').querySelectorAll('.opt'),function(b){
+    b.onclick=function(){answer(parseInt(b.getAttribute('data-k'),10))};
+  });
+  ['lf50','lfAud','lfFr'].forEach(function(id){$(id).classList.remove('used')});
+  if(!st.f50)$('lf50').classList.add('used');
+  if(!st.fAud)$('lfAud').classList.add('used');
+  if(!st.fFr)$('lfFr').classList.add('used');
+  renderLadder();
+  startTimer();
+  window.scrollTo(0,0);
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function startTimer(){
+  stopTimer();
+  st.left=PER_Q; st.deadline=Date.now()+PER_Q*1000;
+  paintTimer();
+  st.tid=setInterval(function(){
+    st.left=(st.deadline-Date.now())/1000;
+    if(st.left<=0){st.left=0;paintTimer();stopTimer();timeUp();return}
+    paintTimer();
+  },200);
+}
+function stopTimer(){if(st.tid){clearInterval(st.tid);st.tid=null}}
+function paintTimer(){
+  var pct=Math.max(0,Math.min(1,st.left/PER_Q));
+  $('tfill').style.width=(pct*100).toFixed(1)+'%';
+  var secs=Math.ceil(st.left);
+  $('tsec').textContent=arNum(secs);
+  var low=secs<=15;
+  $('tbar').classList.toggle('low',low);
+  $('tsec').classList.toggle('low',low);
+}
+
+function answer(k){
+  if(st.locked||!st.playing)return;
+  st.locked=true; stopTimer();
+  var ok=st.cur.opts[k].ok;
+  finishQuestion(ok,k);
+}
+
+function finishQuestion(ok,picked){
+  var opts=Array.prototype.slice.call($('opts').querySelectorAll('.opt'));
+  opts.forEach(function(b,idx){
+    b.disabled=true;
+    if(st.cur.opts[idx].ok)b.classList.add('correct');
+    else if(idx===picked)b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  var rightIdx=-1;
+  st.cur.opts.forEach(function(o,idx){if(o.ok)rightIdx=idx});
+  var v=$('verdict');
+  if(ok){
+    st.correct++;
+    v.className='verdict ok on';
+    v.innerHTML='<div class="vh">✓ إجابة صح</div>'+
+      '<p class="why"><b>ليه؟</b> '+esc(st.cur.x)+'</p>'+
+      '<button class="next" id="nextBtn">'+(st.i===14?'شوف الجايزة':'كمّل للسؤال اللي بعده')+'</button>';
+    $('nextBtn').onclick=nextQuestion;
+  }else{
+    v.className='verdict no on';
+    var head = picked===null ? '⏱ خلص الوقت' : '✗ إجابة غلط';
+    v.innerHTML='<div class="vh">'+head+'</div>'+
+      '<p class="why"><b>الإجابة الصح: ('+LETTERS[rightIdx]+') <bdi>'+esc(st.cur.opts[rightIdx].t)+'</bdi></b></p>'+
+      '<p class="why" style="margin-top:6px"><b>ليه؟</b> '+esc(st.cur.x)+'</p>'+
+      '<button class="next" id="nextBtn">شوف النتيجة</button>';
+    $('nextBtn').onclick=function(){endGame(false)};
+  }
+  v.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function timeUp(){
+  if(st.locked)return;
+  st.locked=true;
+  finishQuestion(false,null);
+}
+
+function nextQuestion(){
+  if(st.i>=14){endGame(true);return}
+  st.i++;
+  loadQuestion();
+}
+
+function safeFloor(i){
+  var best=0;
+  for(var k=0;k<SAFE.length;k++){ if(SAFE[k]<i) best=RUNGS[SAFE[k]]; }
+  return best;
+}
+
+function endGame(won){
+  st.playing=false; stopTimer();
+  var reached=RUNGS[st.i];
+  var prize = won ? 1000000 : safeFloor(st.i);
+  $('endEmo').textContent = won?'🏆':(prize>0?'💪':'😅');
+  $('endTitle').textContent = won?'ألف مبروك! ربحت المليون':'انتهت اللعبة';
+  $('endPrize').textContent = money(prize);
+  $('endCorrect').textContent = arNum(st.correct);
+  $('endReach').textContent = money(reached);
+  var msg='';
+  if(won){
+    msg='جاوبت '+arNum(st.correct)+' سؤال صح من ١٥ ووصلت لقمة السلّم. شكلك جاهز للامتحان 👌';
+  }else if(prize>0){
+    msg='وصلت للسؤال '+arNum(st.i+1)+' وجايزته '+money(reached)+' جنيه، وخدت معاك '+money(prize)+
+        ' جنيه (أقرب مستوى أمان عدّيته). راجع الشرح وجرب تاني.';
+  }else{
+    msg='لسه مكنتش عدّيت أول مستوى أمان (١٠٠٠ جنيه)، فالجائزة صفر. بص على الشرح وجرب تاني — الأسئلة بتتغير كل لعبة.';
+  }
+  $('endMsg').textContent=msg;
+  showScreen('end');
+}
+
+/* ---------- lifelines ---------- */
+function use50(){
+  if(!st.f50||st.locked||!st.playing)return;
+  st.f50=false; $('lf50').classList.add('used');
+  var opts=Array.prototype.slice.call($('opts').querySelectorAll('.opt'));
+  var wrongIdx=[];
+  st.cur.opts.forEach(function(o,idx){if(!o.ok)wrongIdx.push(idx)});
+  shuffle(wrongIdx).slice(0,2).forEach(function(idx){opts[idx].classList.add('gone')});
+}
+function useAudience(){
+  if(!st.fAud||st.locked||!st.playing)return;
+  st.fAud=false; $('lfAud').classList.add('used');
+  var rightIdx=-1;
+  st.cur.opts.forEach(function(o,idx){if(o.ok)rightIdx=idx});
+  var acc=0.85-0.03*st.i;
+  var pct=[0,0,0,0];
+  var rest=Math.round((1-acc)*100);
+  var shares=shuffle([0,1,2,3].filter(function(k){return k!==rightIdx}));
+  var a=Math.round(rest*0.45), b=Math.round(rest*0.35), c=rest-a-b;
+  pct[rightIdx]=Math.round(acc*100);
+  pct[shares[0]]=a; pct[shares[1]]=b; pct[shares[2]]=c;
+  var h='<h4>الجمهور صوّت كده</h4>';
+  for(var k=0;k<4;k++){
+    var gone=$('opts').querySelectorAll('.opt')[k].classList.contains('gone');
+    h+='<div class="bar"><span class="bl">'+LETTERS[k]+'</span><span class="bt"><i style="width:'+(gone?0:pct[k])+'%"></i></span><span class="bp">'+(gone?'—':arNum(pct[k])+'٪')+'</span></div>';
+  }
+  var p=$('audPanel'); p.innerHTML=h; p.style.display='block';
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function useFriend(){
+  if(!st.fFr||st.locked||!st.playing)return;
+  st.fFr=false; $('lfFr').classList.add('used');
+  var rightIdx=-1, wrongs=[];
+  st.cur.opts.forEach(function(o,idx){if(o.ok)rightIdx=idx;else wrongs.push(idx)});
+  var acc=0.8-0.025*st.i;
+  var pick = Math.random()<acc ? rightIdx : shuffle(wrongs)[0];
+  var p=$('frPanel');
+  p.innerHTML='<h4>صاحبك بيقول</h4><div class="friendmsg">"أنا شبه متأكد إن الإجابة هي <b>('+LETTERS[pick]+') <bdi>'+esc(st.cur.opts[pick].t)+'</bdi></b>، بس متأكدش أوي."</div>';
+  p.style.display='block';
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------- wiring ---------- */
+$('go').onclick=startGame;
+$('again').onclick=startGame;
+$('ladderBtn').onclick=openSheet;
+$('sheetClose').onclick=closeSheet;
+$('sheetBd').onclick=closeSheet;
+$('lf50').onclick=use50;
+$('lfAud').onclick=useAudience;
+$('lfFr').onclick=useFriend;
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeSheet();
+  if(!st.playing||st.locked)return;
+  var map={'1':0,'2':1,'3':2,'4':3};
+  if(map[e.key]!==undefined)answer(map[e.key]);
+});
+renderLadder();
+</script>
+</body>
+</html>

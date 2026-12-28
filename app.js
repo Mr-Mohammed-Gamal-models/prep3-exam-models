@@ -293,7 +293,78 @@
  }
  window.p3ModelEntered=p3ModelEntered;
 
- function afterBuild(n){
+ var _guide17DialogueAnswers = {"0":"Medium, please / I want a medium size, please.","2":"Where is the fitting room? / Where can I try it?"};
+function dialogueCandidates(raw){
+ var value=String(raw==null?'':raw), parts=value.split(/\s+\/\s+/).map(function(x){return x.trim()}).filter(function(x){return x.length>0});
+ if(parts.length===2 && /^[a-z]/.test(parts[1])){
+  var words=parts[0].split(/\s+/);
+  if(words.length>1)return [parts[0],words.slice(0,-1).join(' ')+' '+parts[1]];
+ }
+ return parts.length?parts:[value];
+}
+function dialogueComparable(raw){
+ var s=String(raw==null?'':raw).toLowerCase().replace(/[\u2019\u2018`]/g,"'").replace(/[.,!?;:"\u201c\u201d()]/g,' ');
+ var c={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he is","she's":"she is","it's":"it is","that's":"that is","there's":"there is","here's":"here is","what's":"what is","who's":"who is","where's":"where is","when's":"when is","why's":"why is","how's":"how is","let's":"let us","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'll":"i will","you'll":"you will","we'll":"we will","they'll":"they will","he'll":"he will","she'll":"she will","i'd":"i would","you'd":"you would","we'd":"we would","they'd":"they would","he'd":"he would","she'd":"she would","won't":"will not","can't":"can not","shan't":"shall not"};
+ s=s.replace(/\b[a-z]+(?:'[a-z]+)?\b/g,function(w){return c[w]||w});
+ s=s.replace(/\b(would|had|could|should|must|did|does|do|is|are|was|were|has|have|can|will|shall|might|may|need)n'?t\b/g,'$1 not');
+ return s.replace(/\s+/g,' ').trim();
+}
+function prepareDialogueAlternatives(){
+ try{
+  var guide=model(17);
+  if(guide && guide.q6 && guide.q6.ans){
+   Object.keys(_guide17DialogueAnswers).forEach(function(i){guide.q6.ans[parseInt(i,10)]=_guide17DialogueAnswers[i]});
+  }
+  MODELS.forEach(function(m){
+   if(!m.q6 || !m.q6.ans)return;
+   m.q6.ans.forEach(function(raw,i){
+    var options=dialogueCandidates(raw);
+    if(options.length<2)return;
+    if(!m.q6.x)m.q6.x=[];
+    var current=m.q6.x[i]||'';
+    if(current.indexOf('الإجابات المقبولة:')<0){m.q6.x[i]=(current?current+' ':'')+'الإجابات المقبولة: '+options.join(' / ')}
+   });
+  });
+ }catch(e){}
+}
+function migrateSavedDialogue(n){
+ try{
+  var key='p3lock_'+n, saved=JSON.parse(localStorage.getItem(key)||'null'), rec=saved&&saved['Q6 Dialogue'], m=model(n);
+  if(!rec || !rec.v || !rec.res || !m || !m.q6 || !m.q6.ans)return;
+  var changed=false;
+  m.q6.ans.forEach(function(raw,i){
+   if(!raw || String(raw).indexOf(' / ')<0)return;
+   var student=rec.v[i], opts=dialogueCandidates(raw);
+   if(opts.some(function(opt){return dialogueComparable(student)===dialogueComparable(opt)})){
+    if(!rec.res[i] || !rec.res[i].ok){rec.res[i]={ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0};changed=true}
+   }
+  });
+  if(changed)localStorage.setItem(key,JSON.stringify(saved));
+ }catch(e){}
+}
+function patchDialogue(n){
+ try{
+  var m=model(n), box=document.querySelector('#q6');
+  if(!m || !m.q6 || !box)return;
+  var confirm=Array.prototype.find.call(box.querySelectorAll('button'),function(b){return (b.textContent||'').trim()==='تأكيد الإجابة'});
+  if(!confirm || confirm.dataset.dialogAlternativesPatched==='1')return;
+  var original=confirm.onclick;
+  if(typeof original!=='function')return;
+  confirm.dataset.dialogAlternativesPatched='1';
+  confirm.onclick=function(){
+   var before=m.q6.ans.slice(), inputs=box.querySelectorAll('input');
+   inputs.forEach(function(input,i){
+    if(!before[i] || String(before[i]).indexOf(' / ')<0)return;
+    var candidate=dialogueCandidates(before[i]).find(function(opt){return dialogueComparable(input.value)===dialogueComparable(opt)});
+    if(candidate)m.q6.ans[i]=candidate;
+   });
+   try{return original.apply(this,arguments)}finally{m.q6.ans=before}
+  };
+ }catch(e){}
+}
+prepareDialogueAlternatives();
+
+function afterBuild(n){
   N=n;LOG=[];stopTimer(true);
   try{ toolbar() }catch(e){}
   try{ var rv=$('p3review');if(rv){rv.style.display='none';rv.innerHTML=''} }catch(e){}
@@ -319,7 +390,7 @@
  // wrap build
  if(typeof window.build==='function'){
   var _b=window.build;
-  window.build=function(n){_b(n);afterBuild(n)};
+  window.build=function(n){migrateSavedDialogue(n);_b(n);afterBuild(n);patchDialogue(n)};
  }
  // record actions (after the site's own handlers)
  document.addEventListener('click',function(e){

@@ -771,16 +771,21 @@ function why(x){return x?'<div class="why" dir="rtl"><b style="color:#7c3aed">\u
 function mcq(host,it,tag){
  var d=document.createElement("div");d.className="q";
  d.innerHTML='<p style="font-size:30px">'+esc(it.q)+'</p><div class="opts"></div><div class="fb"></div>';
- var o=d.querySelector(".opts"),fb=d.querySelector(".fb"),bs=[];
+ var o=d.querySelector(".opts"),fb=d.querySelector(".fb"),bs=[],saved=lkGet(tag),selected=null;
+ var sv=document.createElement('div');d.appendChild(sv);
+ var self=selfMarkControl(d,d,tag,function(){return tag+" \u2192 "+it.o[it.a]},1,sv,function(){
+  bs.forEach(function(x){x.disabled=true});if(selected!==null&&bs[selected]){bs[selected].classList.remove('wrongc');bs[selected].classList.add('right')}
+ },null);
  it.o.forEach(function(txt,j){
   var b=document.createElement("button");b.className="opt";b.textContent="abcd"[j]+") "+txt;
   b.onclick=function(){
-   bs.forEach(function(x){x.disabled=true});var ok=(j===it.a);
+   bs.forEach(function(x){x.disabled=true});selected=j;var ok=(j===it.a);
    if(ok){SC+=1;b.classList.add("right");d.classList.add("ok-card");fb.innerHTML='<span class="good">Correct! </span>'+why(it.x)}
-   else{b.classList.add("wrongc");bs[it.a].classList.add("right");d.classList.add("no-card","shake");fb.innerHTML='<span class="bad">The answer is '+ "abcd"[it.a] +") "+esc(it.o[it.a])+'</span>'+why(it.x);WRONG.push(tag+" \u2192 "+it.o[it.a])}
+   else{b.classList.add("wrongc");bs[it.a].classList.add("right");d.classList.add("no-card","shake");fb.innerHTML='<span class="bad">The answer is '+ "abcd"[it.a] +") "+esc(it.o[it.a])+'</span>'+why(it.x);WRONG.push(tag+" \u2192 "+it.o[it.a]);lkAnswer(tag,j);self.offer()}
    markToast(ok);updateScore()};
   bs.push(b);o.appendChild(b)});
  host.appendChild(d);
+ if(saved&&saved.self){selected=parseInt(saved.v,10);self.restore()}
 }
 /* ===== إجابة مكتوبة: مربع + تأكيد يقفل الصندوق + الإجابة النموذجية بعد التأكيد ===== */
 var LKSTORE='p3lock_',LKM={},LKN=0;
@@ -792,6 +797,30 @@ function lkMark(tag,m){var r=LKM[tag]||{};r.mark=m;LKM[tag]=r;lkSave()}
 function lkShow(tag){var r=LKM[tag]||{};r.shown=true;LKM[tag]=r;lkSave()}
 function lkRes(tag,res){var r=LKM[tag]||{};r.res=res;LKM[tag]=r;lkSave()}
 function lkSelf(tag){var r=LKM[tag]||{};r.self=1;LKM[tag]=r;lkSave()}
+var SELFHTML='<div class="verdict ok"><b>✓ محسوبة صح بتقييمك</b> إنت اللي قارنت إجابتك بالإجابة النموذجية واعتبرتها صح.</div>';
+function selfMarkControl(card,parent,tag,wrongKey,points,verdict,onAccept,reveal){
+ function resolvedKey(){return typeof wrongKey==='function'?wrongKey():wrongKey}
+ function scorePoints(){return typeof points==='function'?points():points}
+ function accept(save){
+  if(card.getAttribute('data-self')==='1')return;
+  card.setAttribute('data-self','1');
+  var wi=WRONG.indexOf(resolvedKey());if(wi>-1)WRONG.splice(wi,1);
+  SC+=scorePoints();card.classList.remove('no-card');card.classList.add('ok-card');
+  if(verdict)verdict.innerHTML=SELFHTML;updateScore();
+  if(save)lkSelf(tag);
+  var row=parent.querySelector('.selfrow');if(row&&row.parentNode)row.parentNode.removeChild(row);
+  if(onAccept)onAccept();if(reveal)reveal();if(save)markToast(true);
+ }
+ function offer(){
+  if(card.getAttribute('data-self')==='1'||parent.querySelector('.selfrow'))return;
+  var holder=document.createElement('div');holder.className='selfrow';
+  var note=document.createElement('div');note.className='selfnote';
+  note.textContent='قارن إجابتك بالإجابة النموذجية فوق. لو شايفها صح اضغط الزرار وهتتحسبلك.';
+  var b=lkBtn('إجابتي صح — احسبهالي','selfbtn');b.onclick=function(){accept(true)};
+  holder.appendChild(note);holder.appendChild(b);parent.appendChild(holder);
+ }
+ return {offer:offer,restore:function(){accept(false)}};
+}
 function lkBox(host){
  var w=document.createElement('div');w.className='ansbox';
  var l=document.createElement('div');l.className='anslabel';l.textContent='اكتب إجابتك هنا:';
@@ -1066,9 +1095,10 @@ function rewriteQ(host,it,tag){
   if(exact)return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0};
   return judgeAnswer(v,it.ans,"rewrite");
  }
+ var self=selfMarkControl(d,wrap,tag,tag+" \u2192 "+it.ans,1,vd,function(){inp.classList.remove('no');inp.classList.add('ok')},reveal);
  function applyMark(r){
   if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
-  vd.innerHTML=verdictHTML(r);updateScore();
+  vd.innerHTML=verdictHTML(r);updateScore();if(!r.ok)self.offer();
  }
  function reveal(){
   fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x);
@@ -1084,7 +1114,7 @@ function rewriteQ(host,it,tag){
   inp.value=saved.v||"";
   lockUI();
   if(saved.res)applyMark(saved.res);
-  if(saved.shown)reveal();
+  if(saved.self)self.restore();else if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
   row.appendChild(c);row.appendChild(lkHint("اكتب إجابتك الأول، وبعد ما تأكدها مش هتقدر تعدلها."));
@@ -1123,9 +1153,10 @@ function formQ(host,it,tag){
   for(var q=0;q<list.length;q++){if(list[q]&&norm(list[q])===nv)return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0}}
   return judgeAnswer(v,it.ans,"form");
  }
+ var self=selfMarkControl(d,wrap,tag,tag+" \u2192 "+it.ans,1,vd,function(){inp.classList.remove('no');inp.classList.add('ok')},reveal);
  function applyMark(r){
   if(r.ok){SC+=1;inp.classList.add("ok");d.classList.add("ok-card")}else{inp.classList.add("no");d.classList.add("no-card");WRONG.push(tag+" \u2192 "+it.ans)}
-  vd.innerHTML=verdictHTML(r);updateScore();
+  vd.innerHTML=verdictHTML(r);updateScore();if(!r.ok)self.offer();
  }
  function reveal(){
   fb.innerHTML='<div class="model"><b>Model answer:</b> '+esc(it.ans)+'</div>'+why(it.x);
@@ -1141,7 +1172,7 @@ function formQ(host,it,tag){
   inp.value=saved.v||"";
   lockUI();
   if(saved.res)applyMark(saved.res);
-  if(saved.shown)reveal();
+  if(saved.self)self.restore();else if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
   row.appendChild(c);row.appendChild(lkHint("اكتب إجابتك الأول، وبعد ما تأكدها مش هتقدر تعدلها."));
@@ -1176,8 +1207,10 @@ function dialogQ(host,dg,tag){
  box.innerHTML=h;
  host.appendChild(box);
  var fb=box.querySelector(".fb"),ins=box.querySelectorAll("input"),row=box.querySelector("#dlgrow");
+ var sv=document.createElement('div');box.appendChild(sv);
  var show=lkBtn("شوف الإجابة");
- var mx=dg.max||4;
+ var mx=dg.max||4,gotNow=0;
+ var self=selfMarkControl(box,box,tag,function(){return tag+" \u2192 "+gotNow+"/"+mx+" correct"},function(){return mx-gotNow},sv,function(){ins.forEach(function(x,i){if(dg.ans[i]){x.classList.remove('no');x.classList.add('ok')}})},reveal);
  function applyMarks(results){
   var got=0;
   ins.forEach(function(inp,i){
@@ -1187,8 +1220,8 @@ function dialogQ(host,dg,tag){
    if(cell)cell.innerHTML=verdictHTML(r);
    if(r.ok){got++;inp.classList.add("ok")}else{inp.classList.add("no")}
   });
-  SC+=got;box.classList.add(got===mx?"ok-card":"no-card");
-  if(got<mx)WRONG.push(tag+" \u2192 "+got+"/"+mx+" correct");
+  gotNow=got;SC+=got;box.classList.add(got===mx?"ok-card":"no-card");
+  if(got<mx){WRONG.push(tag+" \u2192 "+got+"/"+mx+" correct");self.offer()}
   updateScore();
  }
  function reveal(){
@@ -1216,7 +1249,7 @@ function dialogQ(host,dg,tag){
   ins.forEach(function(x,i){x.value=vals[i]||""});
   lockUI();
   if(saved.res)applyMarks(saved.res);
-  if(saved.shown)reveal();
+  if(saved.self)self.restore();else if(saved.shown)reveal();
  }else{
   var c=lkBtn("تأكيد الإجابة");
   row.appendChild(c);row.appendChild(lkHint("اكتب إجابتك في كل الفراغات، وبعد ما تأكدها مش هتقدر تعدلها."));

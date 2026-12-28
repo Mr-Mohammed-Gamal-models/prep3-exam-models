@@ -1877,6 +1877,58 @@ function dialogueCandidates(raw){
      var _buildDialogueAlternatives=window.build;
      window.build=function(n){migrateSavedDialogue(n);_buildDialogueAlternatives(n);patchDialogue(n)};
   }
+function clearInlineAlternativeNotes(){
+   try{
+       MODELS.forEach(function(m){
+            if(!m.q6 || !m.q6.x)return;
+            m.q6.x.forEach(function(x,i){
+                  if(typeof x!=='string')return;
+                  var at=x.indexOf(' الإجابات المقبولة:');
+                  if(at>=0)m.q6.x[i]=x.slice(0,at);
+            });
+       });
+   }catch(e){}
+}
+  clearInlineAlternativeNotes();
+  function patchDialogue(n){
+     try{  var m=model(n),box=document.querySelector('#q6');
+             if(!m || !m.q6 || !box)return;
+             function acceptedHtml(){
+                  var html='<div class="why dialog-alt-list" dir="rtl"><b style="color:#7c3aed">الإجابات المقبولة:</b>';
+                  m.q6.ans.forEach(function(raw){
+                        var options=dialogueCandidates(raw);
+                        if(options.length>1)options.forEach(function(option){html+='<div dir="ltr" style="direction:ltr;text-align:left;margin-top:4px">'+esc(option)+'</div>'});
+                  });
+                  return html+'</div>';
+             }
+             function patchShow(){
+                  var show=Array.prototype.find.call(box.querySelectorAll('button'),function(b){return (b.textContent||'').trim()==='شوف الإجابة'});
+                  if(!show || typeof show.onclick!=='function' || show.dataset.dialogAltNotesPatched==='1')return;
+                  var oldShow=show.onclick;
+                  show.dataset.dialogAltNotesPatched='1';
+                  show.onclick=function(){
+                        var result=oldShow.apply(this,arguments),fb=box.querySelector('.fb');
+                        if(fb && !fb.querySelector('.dialog-alt-list'))fb.insertAdjacentHTML('beforeend',acceptedHtml());
+                        return result;
+                  };
+             }
+             var confirm=Array.prototype.find.call(box.querySelectorAll('button'),function(b){return (b.textContent||'').trim()==='تأكيد الإجابة'});
+             if(confirm && confirm.dataset.dialogAlternativesPatched!=='1' && typeof confirm.onclick==='function'){
+                  var oldConfirm=confirm.onclick;
+                  confirm.dataset.dialogAlternativesPatched='1';
+                  confirm.onclick=function(){
+                        var before=m.q6.ans.slice(),inputs=box.querySelectorAll('input');
+                        inputs.forEach(function(input,i){
+                               if(!before[i] || String(before[i]).indexOf(' / ')<0)return;
+                               var candidate=dialogueCandidates(before[i]).find(function(option){return dialogueComparable(input.value)===dialogueComparable(option)});
+                               if(candidate)m.q6.ans[i]=candidate;
+                        });
+                        try{var result=oldConfirm.apply(this,arguments);patchShow();return result}finally{m.q6.ans=before}
+                  };
+             }
+             patchShow();
+        }catch(e){}
+  }
 })();
 </script>
 <script id="estats">

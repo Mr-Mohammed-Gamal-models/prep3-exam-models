@@ -760,6 +760,11 @@ function plainWord(w){return String(w).replace(/<[^>]*>/g,'').replace(/&[a-zA-Z#
 var ENRUN=/[A-Za-z0-9](?:[A-Za-z0-9'\u2019\-_\/]|(?:\s*[+\/=,;:&.]\s*|\s+)(?=[A-Za-z0-9]))*/g;
 function enIso(raw){var s=String(raw),out="",last=0,m;ENRUN.lastIndex=0;while((m=ENRUN.exec(s))){out+=esc(s.slice(last,m.index))+'<span class="enr" dir="ltr">'+esc(m[0])+'</span>';last=m.index+m[0].length}return out+esc(s.slice(last))}
 function norm(s){return String(s).toLowerCase().replace(/[\u2019\u2018`]/g,"'").replace(/[.,!?;:"\u201c\u201d()]/g," ").replace(/\s+/g," ").trim()}
+/* مقارنة عادلة: علامات الترقيم والمسافات وحالة الحروف مش بتأثر على الدرجة */
+function sqz(s){return String(s==null?"":s).toLowerCase().replace(/[\u2019\u2018\u201c\u201d`\u00b4]/g,"").replace(/[^0-9a-z\u0600-\u06FF]+/g,"")}
+function sqzEq(a,b){var x=sqz(a);return !!x&&x===sqz(b)}
+function pairToks(a){var o=a.slice();for(var i=0;i<a.length-1;i++)o.push(a[i]+a[i+1]);return o}
+
 var GOOD=["Great job! ","Well done! ★★","Super! ","Excellent! ","Yes! ◆●","Wow! ▲"];
 var BAD=["Not yet! ★","Oh no! ● Try again!","Noooo! ◆","Oops! ▲"];
 function toast(g){var t=$("toast");t.className="";void t.offsetWidth;t.textContent=(g?GOOD:BAD)[Math.floor(Math.random()*(g?GOOD:BAD).length)];t.className=(g?"good":"bad")+" show";
@@ -837,6 +842,7 @@ function lkLock(wrap,row){
 }
 function normForms(x){var a=norm(x);return [a,a.replace(/-/g,''),a.replace(/-/g,' ')]}
 function containsAns(val,ans){
+ if(sqzEq(val,ans))return true;
  var vs=normForms(val),ws=normForms(ans);
  for(var j=0;j<ws.length;j++){var w=ws[j];if(!w)continue;
   for(var t=0;t<vs.length;t++){if((' '+vs[t]+' ').indexOf(' '+w+' ')>-1)return true}}
@@ -853,7 +859,7 @@ function ansContent(t){
  return out;
 }
 function markByWords(student,model){
- var mw=ansContent(model),sw=ansWords(student),hit=[];
+ var mw=ansContent(model),sw=pairToks(ansWords(student)),hit=[];
  mw.forEach(function(w){if(sw.indexOf(w)>-1)hit.push(w)});
  var need=mw.length<4?mw.length:4;if(need<1)need=1;
  return {hit:hit,need:need,ok:hit.length>=need,total:mw.length,exact:false};
@@ -962,7 +968,7 @@ function judgeOpen(student,model,question){
 }
 function judgeAnswer(student,model,kind){
  var nv=norm(student),nm=norm(model);
- if(nv&&nv===nm)return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0};
+ if(nv&&(nv===nm||sqzEq(student,model)))return {ok:true,exact:true,hit:[],missing:[],gmissing:[],short:false,need:0,total:0};
  var pairs=modelPairs(model),ss=studentStems(student),sw=ansWords(student),mw=ansWords(model);
  var hit=[],missing=[];
  pairs.forEach(function(p){if(ss.indexOf(p.s)>-1)hit.push(p.w);else missing.push(p.w)});

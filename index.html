@@ -777,20 +777,22 @@ function mcq(host,it,tag){
  var d=document.createElement("div");d.className="q";
  d.innerHTML='<p style="font-size:30px">'+esc(it.q)+'</p><div class="opts"></div><div class="fb"></div>';
  var o=d.querySelector(".opts"),fb=d.querySelector(".fb"),bs=[],saved=lkGet(tag),selected=null;
- var sv=document.createElement('div');d.appendChild(sv);
- var self=selfMarkControl(d,d,tag,function(){return tag+" \u2192 "+it.o[it.a]},1,sv,function(){
-  bs.forEach(function(x){x.disabled=true});if(selected!==null&&bs[selected]){bs[selected].classList.remove('wrongc');bs[selected].classList.add('right')}
- },null);
  it.o.forEach(function(txt,j){
   var b=document.createElement("button");b.className="opt";b.textContent="abcd"[j]+") "+txt;
   b.onclick=function(){
    bs.forEach(function(x){x.disabled=true});selected=j;var ok=(j===it.a);
    if(ok){SC+=1;b.classList.add("right");d.classList.add("ok-card");fb.innerHTML='<span class="good">Correct! </span>'+why(it.x)}
-   else{b.classList.add("wrongc");bs[it.a].classList.add("right");d.classList.add("no-card","shake");fb.innerHTML='<span class="bad">The answer is '+ "abcd"[it.a] +") "+esc(it.o[it.a])+'</span>'+why(it.x);WRONG.push(tag+" \u2192 "+it.o[it.a]);lkAnswer(tag,j);self.offer()}
+   else{b.classList.add("wrongc");bs[it.a].classList.add("right");d.classList.add("no-card","shake");fb.innerHTML='<span class="bad">The answer is '+ "abcd"[it.a] +") "+esc(it.o[it.a])+'</span>'+why(it.x);WRONG.push(tag+" \u2192 "+it.o[it.a]);lkAnswer(tag,j)}
    markToast(ok);updateScore()};
   bs.push(b);o.appendChild(b)});
  host.appendChild(d);
- if(saved&&saved.self){selected=parseInt(saved.v,10);self.restore()}
+ /* الاختيار من متعدد إجابته ثابتة: بيتصحح لوحده، ومفيش زرار «إجابتي صح» عليه */
+ if(saved&&saved.v!==undefined&&saved.v!==null&&saved.v!==""){
+  selected=parseInt(saved.v,10);
+  bs.forEach(function(x){x.disabled=true});
+  if(selected===it.a){bs[selected].classList.add("right");d.classList.add("ok-card");fb.innerHTML='<span class="good">Correct! </span>'+why(it.x)}
+  else{bs[selected].classList.add("wrongc");bs[it.a].classList.add("right");d.classList.add("no-card");fb.innerHTML='<span class="bad">The answer is '+ "abcd"[it.a] +") "+esc(it.o[it.a])+'</span>'+why(it.x);WRONG.push(tag+" \u2192 "+it.o[it.a])}
+ }
 }
 /* ===== إجابة مكتوبة: مربع + تأكيد يقفل الصندوق + الإجابة النموذجية بعد التأكيد ===== */
 var LKSTORE='p3lock_',LKM={},LKN=0;
